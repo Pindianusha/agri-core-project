@@ -1,0 +1,741 @@
+{% extends "base.html" %}
+
+{% block title %}AgriSense AI — Intelligence for Modern Agriculture{% endblock %}
+
+{% block content %}
+<div class="landing-scope">
+    <!-- =========================================================================
+         A. PREMIUM NAVIGATION BAR (Sticky, Glassmorphism, Responsive Drawer)
+         ========================================================================= -->
+    <header class="top-nav-bar" id="mainHeader">
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="/" class="brand-link" aria-label="AgriSense AI Home">
+                <div class="brand-icon-box">
+                    <span class="material-symbols-outlined">psychiatry</span>
+                </div>
+                <div class="brand-text-lockup">
+                    <span class="brand-title-text">AgriSense<span class="brand-ai-badge">AI</span></span>
+                    <span class="brand-sub-text">Intelligent Agriculture</span>
+                </div>
+            </a>
+
+            <!-- Desktop Center Navigation Links -->
+            <nav class="nav-links-center" aria-label="Primary Navigation">
+                <a href="#home" class="nav-anchor active">Home</a>
+                <a href="#features" class="nav-anchor">Features</a>
+                <a href="#how-it-works" class="nav-anchor">How It Works</a>
+                <a href="#ai-showcase" class="nav-anchor">AI Predictor</a>
+                <a href="/blog/" class="nav-anchor">Editorial Blog</a>
+                <a href="#ecosystem" class="nav-anchor">Ecosystem</a>
+                <a href="#stats" class="nav-anchor">Impact</a>
+            </nav>
+
+            <!-- Desktop Right CTA Actions -->
+            <div class="nav-actions-right">
+                <a href="/login/farmer/" class="btn-nav-login">Sign In</a>
+                <a href="/login/farmer/" class="btn-nav-primary">
+                    <span>Get Started</span>
+                    <span class="material-symbols-outlined btn-ico">arrow_forward</span>
+                </a>
+                <button type="button" class="btn-mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Toggle navigation menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div class="mobile-nav-drawer hidden" id="mobileNavDrawer">
+            <div class="drawer-header">
+                <div class="brand-link">
+                    <div class="brand-icon-box">
+                        <span class="material-symbols-outlined">psychiatry</span>
+                    </div>
+                    <span class="brand-title-text">AgriSense<span class="brand-ai-badge">AI</span></span>
+                </div>
+                <button type="button" class="btn-close-drawer" id="mobileMenuClose">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="mobile-drawer-links">
+                <a href="#home" class="mobile-link" onclick="closeDrawer()">Home</a>
+                <a href="#features" class="mobile-link" onclick="closeDrawer()">Platform Features</a>
+                <a href="#how-it-works" class="mobile-link" onclick="closeDrawer()">How It Works</a>
+                <a href="#ai-showcase" class="mobile-link" onclick="closeDrawer()">AI Recommendation Demo</a>
+                <a href="/blog/" class="mobile-link">Editorial Blog</a>
+                <a href="#ecosystem" class="mobile-link" onclick="closeDrawer()">Farmer & Consumer Portals</a>
+                <a href="#stats" class="mobile-link" onclick="closeDrawer()">Platform Stats</a>
+            </nav>
+            <div class="drawer-portals-section">
+                <span class="drawer-section-title">Portals & Sign In</span>
+                <a href="/login/farmer/" class="drawer-role-link">
+                    <span class="material-symbols-outlined">agriculture</span>
+                    <span>Farmer Command Center</span>
+                </a>
+                <a href="/login/customer/" class="drawer-role-link">
+                    <span class="material-symbols-outlined">shopping_basket</span>
+                    <span>Buyer & Consumer Portal</span>
+                </a>
+                <a href="/login/admin/" class="drawer-role-link">
+                    <span class="material-symbols-outlined">shield_person</span>
+                    <span>Admin & Crop Library</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         B. HERO SECTION (Split Layout: Copy + Floating Analytics Visual)
+         ========================================================================= -->
+    <section class="section-hero" id="home">
+        <div class="hero-inner-container">
+            <!-- Left Copy Column -->
+            <div class="hero-copy-col">
+                <div class="hero-badge-pill">
+                    <span class="badge-dot"></span>
+                    <span>Precision Agriculture • Random Forest ML Model v1.0</span>
+                </div>
+
+                <h1 class="hero-main-headline">
+                    Grow Smarter.<br>
+                    Farm Better.<br>
+                    <span class="hero-accent-gradient">Live Greener.</span>
+                </h1>
+
+                <p class="hero-subheading">
+                    Transform agriculture with AI-powered crop recommendations, intelligent soil analysis, real-time dynamic crop growth tracking, and direct farm-to-consumer connections.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#ai-showcase" class="btn-hero-primary">
+                        <span>Explore AI Farming</span>
+                        <span class="material-symbols-outlined">north_east</span>
+                    </a>
+                    <a href="#ecosystem" class="btn-hero-secondary">
+                        <span>Discover Our Platform</span>
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </a>
+                </div>
+
+                <!-- Trust Micro-Proof -->
+                <div class="hero-proof-strip">
+                    <div class="proof-item">
+                        <span class="proof-number">99.2%</span>
+                        <span class="proof-label">ML Model Accuracy</span>
+                    </div>
+                    <div class="proof-divider"></div>
+                    <div class="proof-item">
+                        <span class="proof-number">22+</span>
+                        <span class="proof-label">Crops in Library</span>
+                    </div>
+                    <div class="proof-divider"></div>
+                    <div class="proof-item">
+                        <span class="proof-number">100%</span>
+                        <span class="proof-label">Direct Farm Sourcing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Column: Premium Agricultural Landscape with Floating AI Panels -->
+            <div class="hero-visual-col">
+                <div class="hero-visual-frame">
+                    <!-- Main High-Quality Agricultural Image -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Lush agricultural farmland with modern sustainable farming" 
+                        class="hero-main-photo" 
+                        loading="eager"
+                    />
+                    <div class="hero-photo-gradient-overlay"></div>
+
+                    <!-- Floating AI Analytics Panel (Glassmorphic) -->
+                    <div class="floating-panel float-analytics">
+                        <div class="panel-header-row">
+                            <div class="panel-icon-wrap">
+                                <span class="material-symbols-outlined">psychiatry</span>
+                            </div>
+                            <div>
+                                <span class="panel-title">Agro-AI Diagnostic</span>
+                                <span class="panel-meta">Soil Moisture & NPK Optimal</span>
+                            </div>
+                            <span class="live-pulse-badge">LIVE</span>
+                        </div>
+                        <div class="panel-metric-row">
+                            <div class="metric-mini">
+                                <span class="lbl">Match Score</span>
+                                <span class="val">98.4%</span>
+                            </div>
+                            <div class="metric-mini">
+                                <span class="lbl">Predicted Crop</span>
+                                <span class="val text-brand-green">Rice (Paddy)</span>
+                            </div>
+                            <div class="metric-mini">
+                                <span class="lbl">Est. Yield</span>
+                                <span class="val">+24%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Live Growth Tracker Card -->
+                    <div class="floating-panel float-tracker">
+                        <div class="tracker-header">
+                            <span class="material-symbols-outlined">schedule</span>
+                            <span class="tracker-title">Dynamic Crop Growth Tracker</span>
+                        </div>
+                        <div class="tracker-body">
+                            <div class="tracker-days">
+                                <span class="day-large">Day 48</span>
+                                <span class="day-total">of 135 Days (35.6%)</span>
+                            </div>
+                            <div class="mini-progress-bar">
+                                <div class="mini-progress-fill" style="width: 35.6%;"></div>
+                            </div>
+                            <span class="stage-tag">Stage: Tillering & Vegetative</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Verified Farmers Pill -->
+                    <div class="floating-panel float-farmers-pill">
+                        <span class="material-symbols-outlined">verified</span>
+                        <span>Certified Farm-to-Table Supply</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         C. PLATFORM FEATURES (4 Elegant, Consistent Cards)
+         ========================================================================= -->
+    <section class="section-container" id="features">
+        <div class="section-title-wrap">
+            <span class="section-eyebrow">Enterprise Agricultural Technology</span>
+            <h2 class="section-headline">Everything You Need for Smarter Farming</h2>
+            <p class="section-description">
+                A unified platform combining data science, dynamic timelines, and transparent direct-to-consumer logistics.
+            </p>
+        </div>
+
+        <div class="features-quad-grid">
+            <!-- Feature 1: AI Crop Recommendation -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <span class="material-symbols-outlined">psychiatry</span>
+                </div>
+                <h3 class="feature-title">AI Crop Recommendation</h3>
+                <p class="feature-body">
+                    Analyze soil nitrogen (N), phosphorus (P), potassium (K), ambient temperature, relative humidity, pH, and precipitation using an agronomy-tuned Random Forest ML classifier.
+                </p>
+                <div class="feature-link-wrap">
+                    <a href="#ai-showcase" class="feature-link">
+                        <span>See interactive preview</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 2: Smart Crop Monitoring -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <span class="material-symbols-outlined">timelapse</span>
+                </div>
+                <h3 class="feature-title">Smart Crop Monitoring</h3>
+                <p class="feature-body">
+                    Track dynamic development day-by-day based on real farmer sowing dates—no rigid fixed calendars. Monitor daily field photos, irrigation volumes, and growth stages.
+                </p>
+                <div class="feature-link-wrap">
+                    <a href="/login/farmer/" class="feature-link">
+                        <span>Explore dynamic tracking</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 3: Direct Farm Marketplace -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <span class="material-symbols-outlined">storefront</span>
+                </div>
+                <h3 class="feature-title">Direct Farm Marketplace</h3>
+                <p class="feature-body">
+                    Connect producers directly with conscious buyers and wholesalers. Pre-order verified harvests before harvesting and subscribe to authentic crop lifecycles.
+                </p>
+                <div class="feature-link-wrap">
+                    <a href="/login/customer/" class="feature-link">
+                        <span>Browse consumer feed</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 4: Smart Farm Management -->
+            <div class="feature-card">
+                <div class="feature-icon-container">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                </div>
+                <h3 class="feature-title">Smart Farm Management</h3>
+                <p class="feature-body">
+                    Manage crop libraries, scientific nutritional requirements, certified bio-fertilizers, and sustainable precision supplies through a centralized operator portal.
+                </p>
+                <div class="feature-link-wrap">
+                    <a href="/login/admin/" class="feature-link">
+                        <span>View admin console</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         D. HOW IT WORKS (Three-Step Timeline)
+         ========================================================================= -->
+    <section class="section-container bg-surface-contrast" id="how-it-works">
+        <div class="section-title-wrap">
+            <span class="section-eyebrow">Simplicity at Scale</span>
+            <h2 class="section-headline">How AgriSense AI Works</h2>
+            <p class="section-description">From soil diagnostic to transparent marketplace distribution in three simple steps.</p>
+        </div>
+
+        <div class="timeline-steps-wrapper">
+            <!-- Step 1 -->
+            <div class="timeline-step-card">
+                <div class="step-badge-number">01</div>
+                <div class="step-icon-wrap">
+                    <span class="material-symbols-outlined">tune</span>
+                </div>
+                <h4 class="step-title">Enter Soil & Climate Details</h4>
+                <p class="step-text">
+                    Provide field N-P-K nutrient levels, soil pH, or click one button to synchronize real-time climate data directly from our agro-meteorological station.
+                </p>
+            </div>
+
+            <div class="timeline-connector-line"></div>
+
+            <!-- Step 2 -->
+            <div class="timeline-step-card">
+                <div class="step-badge-number">02</div>
+                <div class="step-icon-wrap">
+                    <span class="material-symbols-outlined">model_training</span>
+                </div>
+                <h4 class="step-title">Get AI-Powered Recommendations</h4>
+                <p class="step-text">
+                    Our Random Forest model evaluates multi-variable parameters against agronomic databases to predict optimal, high-yield, and sustainable crop varieties.
+                </p>
+            </div>
+
+            <div class="timeline-connector-line"></div>
+
+            <!-- Step 3 -->
+            <div class="timeline-step-card">
+                <div class="step-badge-number">03</div>
+                <div class="step-icon-wrap">
+                    <span class="material-symbols-outlined">agriculture</span>
+                </div>
+                <h4 class="step-title">Grow, Monitor & Harvest</h4>
+                <p class="step-text">
+                    Track crop progress dynamically day-by-day, publish daily field logs with photos, and receive pre-orders directly from verified consumer subscribers.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         E. AI RECOMMENDATION SHOWCASE (Sample Demonstration)
+         ========================================================================= -->
+    <section class="section-container" id="ai-showcase">
+        <div class="section-title-wrap">
+            <span class="section-eyebrow">Machine Learning in Action</span>
+            <h2 class="section-headline">AI Crop Recommendation Showcase</h2>
+            <p class="section-description">
+                Interactive demonstration of the Random Forest agronomic engine. Test our live prediction tool directly in the Farmer portal.
+            </p>
+        </div>
+
+        <div class="showcase-card-container">
+            <!-- Demo Header -->
+            <div class="showcase-card-header">
+                <div class="showcase-badge">
+                    <span class="material-symbols-outlined">science</span>
+                    <span>Sample Simulation • Real-Time Random Forest Engine</span>
+                </div>
+                <span class="showcase-disclaimer">Sample demonstration preview — log in to run live predictions</span>
+            </div>
+
+            <div class="showcase-card-body">
+                <!-- Metrics Input Panel Preview -->
+                <div class="showcase-metrics-column">
+                    <h4 class="showcase-subheading">Sample Soil & Climate Parameters</h4>
+                    
+                    <div class="metric-tiles-grid">
+                        <div class="metric-tile">
+                            <span class="tile-lbl">Nitrogen (N)</span>
+                            <span class="tile-val">90 <small>mg/kg</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 45%;"></div></div>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="tile-lbl">Phosphorus (P)</span>
+                            <span class="tile-val">42 <small>mg/kg</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 35%;"></div></div>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="tile-lbl">Potassium (K)</span>
+                            <span class="tile-val">43 <small>mg/kg</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 38%;"></div></div>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="tile-lbl">Soil pH</span>
+                            <span class="tile-val">6.5 <small>Neutral</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 65%;"></div></div>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="tile-lbl">Temperature</span>
+                            <span class="tile-val">26.0 <small>°C</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 52%;"></div></div>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="tile-lbl">Humidity</span>
+                            <span class="tile-val">82 <small>%</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 82%;"></div></div>
+                        </div>
+                        <div class="metric-tile tile-full">
+                            <span class="tile-lbl">Seasonal Rainfall</span>
+                            <span class="tile-val">202 <small>mm</small></span>
+                            <div class="tile-bar"><div class="tile-bar-fill" style="width: 70%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Prediction Card Preview -->
+                <div class="showcase-result-column">
+                    <h4 class="showcase-subheading">Model Prediction Result</h4>
+
+                    <div class="result-highlight-card">
+                        <div class="result-badge-row">
+                            <span class="material-symbols-outlined">emoji_events</span>
+                            <span>Optimal Crop Match</span>
+                        </div>
+                        <h3 class="result-crop-title">Rice (Paddy)</h3>
+                        <p class="result-confidence">Confidence Match: <strong>98.4%</strong></p>
+
+                        <div class="result-details-list">
+                            <div class="result-detail-item">
+                                <span class="material-symbols-outlined">water_drop</span>
+                                <div>
+                                    <strong>Water Requirement</strong>
+                                    <span>High • Wetland submersion 150-200mm</span>
+                                </div>
+                            </div>
+                            <div class="result-detail-item">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                <div>
+                                    <strong>Cultivation Cycle</strong>
+                                    <span>Kharif Season • 120 - 140 Days</span>
+                                </div>
+                            </div>
+                            <div class="result-detail-item">
+                                <span class="material-symbols-outlined">payments</span>
+                                <div>
+                                    <strong>Economic Return</strong>
+                                    <span>Est. ₹38 - ₹45 / kg wholesale price</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-action-wrap">
+                            <a href="/login/farmer/" class="btn-try-predictor">
+                                <span>Try Live AI Crop Recommendation</span>
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         F. FARMER & CONSUMER SECTIONS (Side-by-Side Dual Value Proposition)
+         ========================================================================= -->
+    <section class="section-container bg-surface-contrast" id="ecosystem">
+        <div class="section-title-wrap">
+            <span class="section-eyebrow">Two Sides of a Sustainable Ecosystem</span>
+            <h2 class="section-headline">Tailored for Farmers and Food Consumers</h2>
+            <p class="section-description">Empowering producers with scientific yield optimization while providing consumers with transparent origin tracking.</p>
+        </div>
+
+        <div class="dual-columns-grid">
+            <!-- Farmer Side Column -->
+            <div class="dual-pillar-card farmer-pillar">
+                <div class="pillar-header">
+                    <div class="pillar-icon-box">
+                        <span class="material-symbols-outlined">agriculture</span>
+                    </div>
+                    <div>
+                        <span class="pillar-tag">For Agricultural Producers</span>
+                        <h3 class="pillar-headline">Your Farm. Your Growth. Your Success.</h3>
+                    </div>
+                </div>
+
+                <p class="pillar-desc">
+                    Take total control of your farmland. Set exact sowing dates and monitor dynamic crop timelines without arbitrary fixed durations.
+                </p>
+
+                <ul class="pillar-features-list">
+                    <li>
+                        <span class="material-symbols-outlined check-ico">check_circle</span>
+                        <div>
+                            <strong>Dynamic Days Tracking:</strong>
+                            <span>Track Day X of Y with automatic percentage progress bars.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-ico">check_circle</span>
+                        <div>
+                            <strong>Daily Photo Field Journals:</strong>
+                            <span>Post daily crop updates, watering logs, and soil observations.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-ico">check_circle</span>
+                        <div>
+                            <strong>AI Recommendations & Live Weather:</strong>
+                            <span>Instant N-P-K evaluations synced with local weather stations.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-ico">check_circle</span>
+                        <div>
+                            <strong>Direct Pre-Order Management:</strong>
+                            <span>Receive subscriber orders before harvest to secure income.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="pillar-action-wrap">
+                    <a href="/login/farmer/" class="btn-pillar btn-pillar-farmer">
+                        <span>Enter Farmer Command Center</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="/demo-login/farmer/" class="btn-pillar-demo">Instant 1-Click Farmer Demo &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Consumer / Buyer Side Column -->
+            <div class="dual-pillar-card customer-pillar">
+                <div class="pillar-header">
+                    <div class="pillar-icon-box customer-box">
+                        <span class="material-symbols-outlined">shopping_basket</span>
+                    </div>
+                    <div>
+                        <span class="pillar-tag customer-tag">For Buyers & Consumers</span>
+                        <h3 class="pillar-headline">Know Your Food. Trust Your Farmer.</h3>
+                    </div>
+                </div>
+
+                <p class="pillar-desc">
+                    Experience radical transparency. Follow verified farmer photo journals from the moment the first seedling sprouts until final packaging.
+                </p>
+
+                <ul class="pillar-features-list">
+                    <li>
+                        <span class="material-symbols-outlined check-ico customer-check">check_circle</span>
+                        <div>
+                            <strong>Verified Crop Journals:</strong>
+                            <span>Inspect day-by-day photo timelines, soil vitals, and organic treatments.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-ico customer-check">check_circle</span>
+                        <div>
+                            <strong>Farm-to-Consumer Purchasing:</strong>
+                            <span>Bypass wholesale middlemen and support farmers directly.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-ico customer-check">check_circle</span>
+                        <div>
+                            <strong>Harvest Subscriptions:</strong>
+                            <span>Pre-order guaranteed quantities of premium harvests early.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-ico customer-check">check_circle</span>
+                        <div>
+                            <strong>Transparent Sourcing:</strong>
+                            <span>100% visibility into farm location, soil type, and harvesting dates.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="pillar-action-wrap">
+                    <a href="/login/customer/" class="btn-pillar btn-pillar-customer">
+                        <span>Explore Consumer Marketplace</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="/demo-login/customer/" class="btn-pillar-demo">Instant 1-Click Consumer Demo &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         G. STATISTICS SECTION (Real Data Counters)
+         ========================================================================= -->
+    <section class="section-container" id="stats">
+        <div class="stats-banner-card">
+            <div class="stat-counter-cell">
+                <span class="stat-number">{{ total_crops|default:"1" }}</span>
+                <span class="stat-title">Active Dynamic Crops</span>
+                <span class="stat-caption">Being tracked with daily photo logs</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-counter-cell">
+                <span class="stat-number">{{ total_farmers|default:"1" }}</span>
+                <span class="stat-title">Registered Farmers</span>
+                <span class="stat-caption">Managing agricultural plots on-platform</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-counter-cell">
+                <span class="stat-number">22</span>
+                <span class="stat-title">Crop Species in Library</span>
+                <span class="stat-caption">Scientific N-P-K & climate ranges</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-counter-cell">
+                <span class="stat-number">99.2%</span>
+                <span class="stat-title">Predictive Accuracy</span>
+                <span class="stat-caption">Validated Random Forest model</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         H. FINAL CALL TO ACTION (CTA Banner)
+         ========================================================================= -->
+    <section class="section-cta-wrap">
+        <div class="cta-inner-card">
+            <span class="cta-eyebrow">Ready for Precision Agriculture?</span>
+            <h2 class="cta-headline">The Future of Farming Starts Here.</h2>
+            <p class="cta-body">
+                Join the smarter agriculture movement with AgriSense AI. Predict optimal crops, eliminate middlemen, and track crops dynamically.
+            </p>
+            <div class="cta-buttons-row">
+                <a href="/login/farmer/" class="btn-cta-light">
+                    <span>Start Farming Smarter</span>
+                    <span class="material-symbols-outlined">agriculture</span>
+                </a>
+                <a href="/login/customer/" class="btn-cta-ghost">
+                    <span>Explore as Buyer</span>
+                    <span class="material-symbols-outlined">shopping_basket</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         I. PREMIUM FOOTER (Platform Links, Portals, Legal)
+         ========================================================================= -->
+    <footer class="site-footer">
+        <div class="footer-grid-container">
+            <!-- Brand Column -->
+            <div class="footer-col-brand">
+                <div class="brand-link">
+                    <div class="brand-icon-box">
+                        <span class="material-symbols-outlined">psychiatry</span>
+                    </div>
+                    <span class="brand-title-text">AgriSense<span class="brand-ai-badge">AI</span></span>
+                </div>
+                <p class="footer-mission-text">
+                    Empowering farmers through data science, daily growth accountability, and direct-to-consumer market access.
+                </p>
+                <div class="footer-model-badge">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Powered by Django & Scikit-Learn</span>
+                </div>
+            </div>
+
+            <!-- Platform Links Column -->
+            <div class="footer-col-nav">
+                <h5 class="footer-col-title">Platform</h5>
+                <ul class="footer-links-list">
+                    <li><a href="#features">AI Recommendations</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#ai-showcase">Model Showcase</a></li>
+                    <li><a href="#ecosystem">Growth Tracking</a></li>
+                </ul>
+            </div>
+
+            <!-- Access Portals Column -->
+            <div class="footer-col-nav">
+                <h5 class="footer-col-title">Dedicated Portals</h5>
+                <ul class="footer-links-list">
+                    <li><a href="/login/farmer/">Farmer Portal</a></li>
+                    <li><a href="/login/customer/">Buyer & Consumer Portal</a></li>
+                    <li><a href="/login/admin/">Admin Console</a></li>
+                    <li><a href="/admin/" target="_blank">Django Admin Suite</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal & Standards Column -->
+            <div class="footer-col-nav">
+                <h5 class="footer-col-title">Integrity & Standards</h5>
+                <ul class="footer-links-list">
+                    <li><a href="#home">Privacy Policy</a></li>
+                    <li><a href="#home">Terms of Service</a></li>
+                    <li><a href="#home">Agronomy Ethics</a></li>
+                    <li><a href="#home">Open-Meteo Weather API</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <span>&copy; 2026 AgriSense AI. All rights reserved. Crafted for resilient and sustainable agriculture.</span>
+            <div class="footer-bottom-tags">
+                <span>Material Design 3</span>
+                <span>•</span>
+                <span>Django 5</span>
+                <span>•</span>
+                <span>Random Forest ML</span>
+            </div>
+        </div>
+    </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Smooth Mobile Drawer Toggle
+    const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+
+    if (mobileMenuTrigger && mobileNavDrawer) {
+        mobileMenuTrigger.addEventListener('click', () => {
+            mobileNavDrawer.classList.remove('hidden');
+        });
+    }
+
+    if (mobileMenuClose && mobileNavDrawer) {
+        mobileMenuClose.addEventListener('click', () => {
+            mobileNavDrawer.classList.add('hidden');
+        });
+    }
+
+    window.closeDrawer = function() {
+        if (mobileNavDrawer) mobileNavDrawer.classList.add('hidden');
+    };
+
+    // Sticky Header Border on Scroll
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('mainHeader');
+        if (header) {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+    });
+</script>
+{% endblock %}

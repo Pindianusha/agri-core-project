@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Create {{ role_title }} Account | AgriSense AI{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card-container">
+        <div class="auth-header">
+            <a href="/login/{{ role }}/" class="auth-brand-back">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Sign In
+            </a>
+            <div class="auth-role-icon role-icon-{{ role }}">
+                {% if role == 'farmer' %}
+                    <span class="material-symbols-outlined">agriculture</span>
+                {% elif role == 'customer' %}
+                    <span class="material-symbols-outlined">shopping_basket</span>
+                {% else %}
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                {% endif %}
+            </div>
+            <h2 class="auth-title">Register as {{ role|title }}</h2>
+            <p class="auth-subtitle">Join the AgriSense AI network to begin tracking dynamic crops or buying authentic farm harvests.</p>
+        </div>
+
+        {% if error %}
+        <div class="auth-alert auth-alert-error">
+            <span class="material-symbols-outlined">error</span>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/register/{{ role }}/" class="auth-form">
+            {% csrf_token %}
+            <div class="form-group-material">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-with-icon">
+                    <span class="material-symbols-outlined input-icon">badge</span>
+                    <input type="text" name="username" id="username" class="form-input" placeholder="Choose a unique username" required>
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label for="first_name" class="form-label">First Name</label>
+                    <input type="text" name="first_name" id="first_name" class="form-input" placeholder="e.g. Ramesh" required>
+                </div>
+                <div class="form-group-material">
+                    <label for="last_name" class="form-label">Last Name</label>
+                    <input type="text" name="last_name" id="last_name" class="form-input" placeholder="e.g. Patel">
+                </div>
+            </div>
+
+            <div class="form-group-material">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-with-icon">
+                    <span class="material-symbols-outlined input-icon">mail</span>
+                    <input type="email" name="email" id="email" class="form-input" placeholder="name@domain.com">
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" name="phone" id="phone" class="form-input" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group-material">
+                    <label for="location" class="form-label">Location / District</label>
+                    <input type="text" name="location" id="location" class="form-input" placeholder="e.g. Thanjavur, Tamil Nadu">
+                </div>
+            </div>
+
+            <div class="form-group-material">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-with-icon">
+                    <span class="material-symbols-outlined input-icon">lock</span>
+                    <input type="password" name="password" id="password" class="form-input" placeholder="Create a strong password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-auth-submit btn-role-{{ role }}">
+                <span class="material-symbols-outlined">person_add</span>
+                Create {{ role|title }} Account
+            </button>
+        </form>
+
+        <div class="auth-footer-links">
+            <p>Already have an account? <a href="/login/{{ role }}/" class="auth-link-bold">Sign In here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

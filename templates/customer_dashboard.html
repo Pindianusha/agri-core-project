@@ -1,0 +1,624 @@
+{% extends "base.html" %}
+
+{% block title %}Buyer & Customer Portal — AgriSense AI{% endblock %}
+
+{% block content %}
+<div class="sidebar-layout-container">
+    <!-- ================= MOBILE PORTAL TOPBAR ================= -->
+    <div class="mobile-portal-topbar">
+        <button type="button" class="btn-hamburger-drawer" id="btnMobileHamburger" title="Open Navigation Drawer">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="mobile-topbar-brand">
+            <span class="material-symbols-outlined" style="color: #0284c7;">shopping_basket</span>
+            <span>AgriSense Buyer</span>
+        </div>
+        <a href="/logout/" class="btn-logout-icon" title="Log Out">
+            <span class="material-symbols-outlined">logout</span>
+        </a>
+    </div>
+
+    <!-- ================= PERSISTENT LEFT SIDEBAR ================= -->
+    <aside class="app-sidebar" id="appSidebar">
+        <!-- Sidebar Brand -->
+        <div class="sidebar-header">
+            <div class="sidebar-brand-badge customer-badge">
+                <span class="material-symbols-outlined">shopping_basket</span>
+            </div>
+            <div class="sidebar-brand-text">
+                <span class="brand-title">AgriSense <span class="badge-tag">AI</span></span>
+                <span class="brand-role-indicator">Customer & Buyer Portal</span>
+            </div>
+            <button type="button" class="btn-sidebar-collapse-toggle" id="btnToggleSidebarCollapse" title="Toggle Sidebar Expand / Collapse">
+                <span class="material-symbols-outlined">menu_open</span>
+            </button>
+            <button type="button" class="btn-close-sidebar-drawer" id="btnCloseDrawer" title="Close Drawer">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation Modules per Specification -->
+        <nav class="sidebar-nav">
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-public-crops' %}active{% endif %}" data-tab="tab-public-crops">
+                <span class="material-symbols-outlined nav-icon">storefront</span>
+                <span class="nav-label">Live Crops Stream</span>
+                <span class="nav-pill-badge">{{ plots.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-explore-farmers' %}active{% endif %}" data-tab="tab-explore-farmers">
+                <span class="material-symbols-outlined nav-icon">groups</span>
+                <span class="nav-label">Explore Farmers</span>
+                <span class="nav-pill-badge">{{ farmer_profiles.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-my-subscriptions' %}active{% endif %}" data-tab="tab-my-subscriptions">
+                <span class="material-symbols-outlined nav-icon">bookmark_check</span>
+                <span class="nav-label">My Subscriptions</span>
+                <span class="nav-pill-badge">{{ my_subscriptions.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-customer-blog' %}active{% endif %}" data-tab="tab-customer-blog">
+                <span class="material-symbols-outlined nav-icon">article</span>
+                <span class="nav-label">Farmer Stories & Blog</span>
+                <span class="nav-pill-badge badge-ai">{{ blog_posts.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-my-preorders' %}active{% endif %}" data-tab="tab-my-preorders">
+                <span class="material-symbols-outlined nav-icon">schedule</span>
+                <span class="nav-label">My Pre-Orders</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-supplies-store' %}active{% endif %}" data-tab="tab-supplies-store">
+                <span class="material-symbols-outlined nav-icon">local_mall</span>
+                <span class="nav-label">Farm Produce & Supplies</span>
+                <span class="nav-pill-badge">{{ supplies.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-my-orders' %}active{% endif %}" data-tab="tab-my-orders">
+                <span class="material-symbols-outlined nav-icon">receipt_long</span>
+                <span class="nav-label">My Orders</span>
+                <span class="nav-pill-badge">{{ my_orders.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-customer-notifs' %}active{% endif %}" data-tab="tab-customer-notifs">
+                <span class="material-symbols-outlined nav-icon">notifications</span>
+                <span class="nav-label">Notifications</span>
+                {% if unread_notifs %}<span class="nav-pill-badge" style="background:#ef4444; color:white;">{{ unread_notifs }}</span>{% endif %}
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-customer-profile' %}active{% endif %}" data-tab="tab-customer-profile">
+                <span class="material-symbols-outlined nav-icon">person</span>
+                <span class="nav-label">My Profile</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-customer-settings' %}active{% endif %}" data-tab="tab-customer-settings">
+                <span class="material-symbols-outlined nav-icon">settings</span>
+                <span class="nav-label">Settings</span>
+            </button>
+            <a href="/blog/" target="_blank" class="sidebar-nav-link-ext">
+                <span class="material-symbols-outlined nav-icon">menu_book</span>
+                <span class="nav-label">AgriSense Blog</span>
+                <span class="material-symbols-outlined nav-ext-icon">open_in_new</span>
+            </a>
+            <a href="/logout/" class="sidebar-nav-item" style="color: #ef4444;">
+                <span class="material-symbols-outlined nav-icon">logout</span>
+                <span class="nav-label">Logout</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar User Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-user-card">
+                <div class="user-avatar-circle customer-circle">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <div class="user-info-text">
+                    <span class="user-name">{{ user.get_full_name|default:user.username }}</span>
+                    <span class="user-meta">Verified Consumer</span>
+                </div>
+                <a href="/logout/" class="btn-logout-icon" title="Log Out">
+                    <span class="material-symbols-outlined">logout</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN VIEWPORT CONTENT ================= -->
+    <main class="main-viewport">
+        <!-- Breadcrumb -->
+        <div class="portal-breadcrumb">
+            <a href="/">AgriSense AI</a>
+            <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+            <span>Buyer Dashboard</span>
+        </div>
+
+        <!-- Top Context Header -->
+        <div class="viewport-header">
+            <div>
+                <h1 class="viewport-title" id="tabTitle">Public Crop Growth Feeds & Direct Farm Subscriptions</h1>
+                <p class="viewport-subtitle">Follow authentic daily photo journals from verified farmers, monitor growth timelines, and pre-order clean produce.</p>
+            </div>
+        </div>
+
+        <!-- MODULE 1: LIVE PUBLIC CROPS STREAM -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-public-crops' %}active{% endif %}" id="tab-public-crops">
+            <div class="public-crops-grid">
+                {% for plot in plots %}
+                <div class="public-crop-card">
+                    <div class="crop-card-header">
+                        <div class="crop-avatar-box">
+                            <span class="material-symbols-outlined">potted_plant</span>
+                        </div>
+                        <div class="crop-header-meta">
+                            <h4 class="crop-variety">{{ plot.crop_name }} ({{ plot.variety }})</h4>
+                            <span class="crop-farmer-name">
+                                <span class="material-symbols-outlined">person</span>
+                                Farmer {{ plot.farmer.get_full_name|default:plot.farmer.username }} • {{ plot.soil_type }}
+                            </span>
+                        </div>
+                        <span class="status-pill status-{{ plot.status }}">{{ plot.current_stage }}</span>
+                    </div>
+
+                    <!-- Dynamic Days Progress Bar -->
+                    <div class="crop-days-tracker">
+                        <div class="days-tracker-head">
+                            <span class="days-count">Day <strong>{{ plot.days_elapsed }}</strong> of <strong>{{ plot.duration_days }}</strong> Days</span>
+                            <span class="days-percent">{{ plot.progress_percent }}% Matured</span>
+                        </div>
+                        <div class="progress-track-bg">
+                            <div class="progress-track-fill" style="width: {{ plot.progress_percent }}%;"></div>
+                        </div>
+                        <div class="days-tracker-footer">
+                            <span>Sown: {{ plot.sowing_date|date:"M d, Y" }}</span>
+                            <span>Est. Harvest: {{ plot.expected_harvest_date|date:"M d, Y"|default:"TBD" }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Latest Photo & Notes from Daily Log -->
+                    {% with plot.daily_logs.all|first as latest_log %}
+                    {% if latest_log %}
+                    <div class="crop-daily-photo-wrap">
+                        <img src="{{ latest_log.photo_url }}" alt="Day {{ latest_log.day_number }} Growth Photo" class="crop-feed-img" loading="lazy">
+                        <div class="photo-overlay-tag">
+                            <span>Day {{ latest_log.day_number }} Update</span>
+                            <span class="stage-tag">{{ latest_log.stage }}</span>
+                        </div>
+                    </div>
+                    <div class="latest-log-content">
+                        <p class="latest-log-quote">"{{ latest_log.notes }}"</p>
+                        <div class="feed-vitals-row">
+                            <span class="feed-vital"><span class="material-symbols-outlined">water_drop</span> {{ latest_log.water_liters }} L / acre</span>
+                            <span class="feed-vital"><span class="material-symbols-outlined">science</span> {{ latest_log.fertilizer_applied }}</span>
+                            <span class="feed-vital"><span class="material-symbols-outlined">check_circle</span> {{ latest_log.health_status }}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="no-photo-placeholder">
+                        <span class="material-symbols-outlined">hourglass_top</span>
+                        <span>Farmer will upload Day 1 germination snapshot shortly.</span>
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    <!-- Subscribe / Pre-Order Action Row -->
+                    <div class="crop-sub-action-bar">
+                        <div class="sub-pricing-col">
+                            <span class="price-val">₹{{ plot.pre_order_price_per_kg }}</span>
+                            <span class="price-lbl">per kg pre-order price</span>
+                        </div>
+                        <button type="button" class="btn-subscribe-cta" onclick="openSubscribeModal('{{ plot.id }}', '{{ plot.crop_name|escapejs }}', '{{ plot.pre_order_price_per_kg }}', '{{ plot.farmer.username|escapejs }}')">
+                            <span class="material-symbols-outlined">bookmark_add</span>
+                            Subscribe / Pre-Order
+                        </button>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state-large">
+                    <span class="material-symbols-outlined">grass</span>
+                    <h3>No Active Crops Currently Cultivating</h3>
+                    <p>Farmers will list new dynamic crop plots during the next seasonal sowing window.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- MODULE 2: EXPLORE FARMERS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-explore-farmers' %}active{% endif %}" id="tab-explore-farmers">
+            <div class="farmers-directory-container">
+                <div class="table-head-row">
+                    <div>
+                        <h2>Verified Local Farming Partners</h2>
+                        <p>Direct farm-to-consumer relationships with 100% supply chain transparency.</p>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 16px;">
+                    {% for fp in farmer_profiles %}
+                    <div style="background: white; border-radius: 14px; padding: 20px; border: 1px solid var(--border-light); display: flex; align-items: center; gap: 16px;">
+                        <img src="{{ fp.avatar }}" alt="{{ fp.user.username }}" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #22c55e;">
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 1rem; font-weight: 700;">{{ fp.user.get_full_name|default:fp.user.username }}</h4>
+                            <p style="font-size: 0.8rem; color: #64748b; margin: 2px 0;"><span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">location_on</span> {{ fp.farm_location }}</p>
+                            <span style="font-size: 0.75rem; background: #ecfdf5; color: #166534; padding: 2px 8px; border-radius: 10px; font-weight: 700;">{{ fp.farm_size_acres }} Acres Registered</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 3: MY SUBSCRIPTIONS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-my-subscriptions' %}active{% endif %}" id="tab-my-subscriptions">
+            <div class="my-subs-container">
+                <div class="subs-head">
+                    <div>
+                        <h2>My Direct Farm Subscriptions ({{ my_subscriptions.count }})</h2>
+                        <p>Track dynamic day-by-day progress of batches you have pre-ordered directly from farmers.</p>
+                    </div>
+                </div>
+
+                <div class="subs-list-grid">
+                    {% for sub in my_subscriptions %}
+                    <div class="subscription-card" id="customer-sub-card-{{ sub.id }}">
+                        <div class="sub-card-top">
+                            <div>
+                                <h3 class="sub-crop-title">{{ sub.crop_plot.crop_name }} ({{ sub.crop_plot.variety }})</h3>
+                                <span class="sub-farmer-tag">Farmer: {{ sub.crop_plot.farmer.get_full_name|default:sub.crop_plot.farmer.username }} • {{ sub.crop_plot.soil_type }}</span>
+                            </div>
+                            <span class="status-pill status-active">{{ sub.status }}</span>
+                        </div>
+
+                        <!-- Progress Bar for Subscribed Crop -->
+                        <div class="crop-days-tracker" style="margin: 16px 0;">
+                            <div class="days-tracker-head">
+                                <span>Day <strong>{{ sub.crop_plot.days_elapsed }}</strong> of <strong>{{ sub.crop_plot.duration_days }}</strong> Days</span>
+                                <span>{{ sub.crop_plot.progress_percent }}% Matured</span>
+                            </div>
+                            <div class="progress-track-bg">
+                                <div class="progress-track-fill" style="width: {{ sub.crop_plot.progress_percent }}%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Latest Field Photo Journal from Farmer -->
+                        {% with latest_log=sub.crop_plot.daily_logs.last %}
+                        {% if latest_log %}
+                        <div style="background: #f8fafc; border-radius: 10px; padding: 12px; margin-bottom: 14px; border: 1px solid var(--color-border-subtle);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <span style="font-size: 0.72rem; font-weight: 700; color: #166534; background: #dcfce7; padding: 2px 8px; border-radius: 4px;">Day {{ latest_log.day_number }} Update</span>
+                                <span style="font-size: 0.72rem; color: #64748b;">{{ latest_log.log_date|date:"M d, Y" }}</span>
+                            </div>
+                            {% if latest_log.photo_url %}
+                            <img src="{{ latest_log.photo_url }}" alt="Day {{ latest_log.day_number }}" style="width: 100%; height: 130px; object-fit: cover; border-radius: 6px; margin-bottom: 6px;">
+                            {% endif %}
+                            <p style="font-size: 0.82rem; font-style: italic; color: #334155;">"{{ latest_log.notes }}"</p>
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+
+                        <div class="sub-details-meta">
+                            <div class="meta-item">
+                                <span class="lbl">Pre-Ordered Batch:</span>
+                                <span class="val">{{ sub.quantity_kg }} kg</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="lbl">Total Price:</span>
+                                <span class="val">₹{{ sub.total_price }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="lbl">Est. Harvest:</span>
+                                <span class="val">{{ sub.crop_plot.expected_harvest_date|date:"M d, Y"|default:"TBD" }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="lbl">Subscribed On:</span>
+                                <span class="val">{{ sub.created_at|date:"M d, Y" }}</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 10px; border-top: 1px solid #f1f5f9;">
+                            <button type="button" class="btn-cancel-modal" onclick="cancelCustomerSubscription('{{ sub.id }}', '{{ sub.crop_plot.crop_name|escapejs }}')" style="color: #ef4444; font-size: 0.8rem; padding: 5px 12px;">
+                                <span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">cancel</span>
+                                Cancel Subscription
+                            </button>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state-large">
+                        <span class="material-symbols-outlined">bookmark_border</span>
+                        <h3>No Active Crop Subscriptions</h3>
+                        <p>Browse the <strong>Live Crops Stream</strong> to subscribe to organic crops currently growing in our partner fields!</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE: FARMER STORIES & EDITORIAL BLOG -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-customer-blog' %}active{% endif %}" id="tab-customer-blog">
+            <div style="background: white; border-radius: var(--radius-lg); border: 1px solid var(--color-border); padding: 28px; box-shadow: var(--shadow-card);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+                    <div>
+                        <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--color-text-main);">Farmer Stories, Soil Journals & Guides</h2>
+                        <p style="color: var(--color-text-sub); font-size: 0.9rem; margin-top: 4px;">Learn how our partner farmers cultivate clean produce, optimize N-P-K ratios, and protect crops with bio-inputs.</p>
+                    </div>
+                    <a href="/blog/" target="_blank" class="btn-secondary-action" style="text-decoration: none; font-size: 0.85rem;">
+                        <span class="material-symbols-outlined">open_in_new</span>
+                        Open Full Journal
+                    </a>
+                </div>
+
+                <!-- Category Filters & Search Toolbar -->
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid var(--color-border-subtle);">
+                    <div style="display: flex; align-items: center; gap: 8px; flex: 1; max-width: 400px;">
+                        <span class="material-symbols-outlined" style="color: #94a3b8;">search</span>
+                        <input type="text" id="customerBlogSearchInput" onkeyup="filterCustomerBlogPosts(this.value)" placeholder="Search articles by crop, soil, organic methods..." class="form-input" style="padding: 8px 14px; font-size: 0.88rem; width: 100%;">
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="customerBlogCategoryPills">
+                        <button type="button" class="preset-chip" onclick="filterCustomerBlogCategory('all')" style="background: #166534; color: white;">All Stories</button>
+                        {% for cat in blog_categories %}
+                        <button type="button" class="preset-chip" onclick="filterCustomerBlogCategory('{{ cat.name|lower }}')">{{ cat.name }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Blog Articles Cards Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px;" id="customerBlogArticlesGrid">
+                    {% for post in blog_posts %}
+                    <div class="customer-blog-card" data-category="{{ post.category.name|lower|default:'general' }}" data-crop="{{ post.crop_plot.crop_name|lower|default:'' }}" style="background: white; border-radius: 14px; border: 1px solid var(--color-border); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;">
+                        <img src="{{ post.cover_image }}" alt="{{ post.title }}" style="width: 100%; height: 160px; object-fit: cover;">
+                        <div style="padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                                <span style="font-size: 0.72rem; font-weight: 700; color: #166534; background: #dcfce7; padding: 2px 8px; border-radius: 9999px;">{{ post.category.name|default:"Agronomy" }}</span>
+                                <span style="font-size: 0.75rem; color: #64748b;">{{ post.read_time_minutes }} min read</span>
+                            </div>
+                            <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--color-text-main); line-height: 1.3;">{{ post.title }}</h4>
+                            {% if post.crop_plot %}
+                            <div style="display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: #166534; font-weight: 700; background: #f0fdf4; padding: 4px 10px; border-radius: 6px; border: 1px solid #bbf7d0; width: fit-content;">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">psychiatry</span>
+                                Based on Crop: {{ post.crop_plot.crop_name }} ({{ post.crop_plot.variety }})
+                            </div>
+                            {% endif %}
+                            <p style="font-size: 0.85rem; color: #64748b; line-height: 1.5; flex: 1;">{{ post.summary|truncatewords:18 }}</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; border-top: 1px solid #f1f5f9; padding-top: 12px;">
+                                <span style="font-size: 0.75rem; color: #64748b;">By Farmer {{ post.author.get_full_name|default:post.author.username }}</span>
+                                <a href="/blog/{{ post.slug }}/" target="_blank" class="btn-primary-action" style="padding: 5px 14px; font-size: 0.8rem; text-decoration: none;">Read Article</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p style="color: #64748b; font-size: 0.9rem; grid-column: 1 / -1;">No blog articles published yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 4: MY PRE-ORDERS (Alias view for Subscriptions) -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-my-preorders' %}active{% endif %}" id="tab-my-preorders">
+            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                <h3>My Harvest Pre-Orders</h3>
+                <p style="color: #64748b; font-size: 0.88rem; margin: 6px 0 16px 0;">Track reserved harvest batches and delivery dispatch schedules.</p>
+                
+                <div class="table-responsive-box">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Crop & Variety</th>
+                                <th>Farmer</th>
+                                <th>Pre-Order Quantity</th>
+                                <th>Total Cost</th>
+                                <th>Harvest Target</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sub in my_subscriptions %}
+                            <tr>
+                                <td><strong>{{ sub.crop_plot.crop_name }}</strong></td>
+                                <td>{{ sub.crop_plot.farmer.username }}</td>
+                                <td>{{ sub.quantity_kg }} kg</td>
+                                <td>₹{{ sub.total_price }}</td>
+                                <td>{{ sub.crop_plot.expected_harvest_date|date:"M d, Y"|default:"Seasonal" }}</td>
+                                <td><span class="status-pill status-active">{{ sub.status }}</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="6" style="text-align: center; color: #64748b; padding: 24px;">No active pre-orders placed yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 5: FARM PRODUCE & SUPPLIES -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-supplies-store' %}active{% endif %}" id="tab-supplies-store">
+            <div class="supplies-store-container">
+                <div class="table-head-row">
+                    <div>
+                        <h2>Direct Produce & Agricultural Products</h2>
+                        <p>Purchase fresh farm produce and gardening inputs straight from growers.</p>
+                    </div>
+                </div>
+
+                <div class="supplies-grid" style="margin-top: 18px;">
+                    {% for item in supplies %}
+                    <div class="supply-card">
+                        <div class="supply-image-box">
+                            <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+                            <span class="supply-cat-tag">{{ item.category }}</span>
+                        </div>
+                        <div class="supply-card-body">
+                            <h4>{{ item.title }}</h4>
+                            <p class="supply-desc">{{ item.description }}</p>
+                            <div class="supply-footer">
+                                <div class="supply-price">
+                                    <span class="price-num">₹{{ item.price }}</span>
+                                    <span class="price-unit">/ {{ item.unit }}</span>
+                                </div>
+                                <button type="button" class="btn-buy-supply" onclick="placeSupplyOrder('{{ item.id }}', '{{ item.title|escapejs }}', '{{ item.price }}')">
+                                    <span class="material-symbols-outlined">shopping_cart</span>
+                                    Order Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 6: MY ORDERS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-my-orders' %}active{% endif %}" id="tab-my-orders">
+            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                <h3>My Purchase Orders ({{ my_orders.count }})</h3>
+                <div class="table-responsive-box" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Total Price</th>
+                                <th>Delivery Address</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ord in my_orders %}
+                            <tr>
+                                <td>#{{ ord.id }}</td>
+                                <td><strong>{{ ord.product.title }}</strong></td>
+                                <td>{{ ord.quantity }}</td>
+                                <td>₹{{ ord.total_price }}</td>
+                                <td>{{ ord.shipping_address|truncatechars:28 }}</td>
+                                <td>{{ ord.created_at|date:"M d, Y" }}</td>
+                                <td><span class="status-pill status-{{ ord.status }}">{{ ord.get_status_display }}</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="7" style="text-align: center; color: #64748b; padding: 24px;">No supply orders placed yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 7: NOTIFICATIONS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-customer-notifs' %}active{% endif %}" id="tab-customer-notifs">
+            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                <h3>Buyer Notifications & Crop Alerts ({{ notifications.count }})</h3>
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+                    {% for notif in notifications %}
+                    <div style="display: flex; align-items: flex-start; gap: 14px; padding: 14px; border-radius: 10px; background: {% if not notif.is_read %}#f0fdf4{% else %}#f8fafc{% endif %}; border-left: 4px solid {% if not notif.is_read %}#0284c7{% else %}#cbd5e1{% endif %};">
+                        <span class="material-symbols-outlined" style="color: #0284c7;">notifications</span>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 0.92rem; font-weight: 700;">{{ notif.title }}</h4>
+                            <p style="font-size: 0.85rem; color: #475569; margin-top: 2px;">{{ notif.message }}</p>
+                            <span style="font-size: 0.72rem; color: #94a3b8;">{{ notif.created_at|timesince }} ago</span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p style="color: #64748b; font-size: 0.9rem;">No alerts right now.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 8 & 9: PROFILE & SETTINGS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-customer-profile' %}active{% endif %}" id="tab-customer-profile">
+            <div style="background: white; border-radius: 16px; padding: 26px; border: 1px solid var(--border-light); max-width: 600px;">
+                <h3>Customer Profile & Delivery Address</h3>
+                <form id="profileSettingsForm" style="display: flex; flex-direction: column; gap: 14px; margin-top: 18px;">
+                    <div class="form-row-2">
+                        <div class="form-group-material">
+                            <label class="form-label">First Name</label>
+                            <input type="text" id="profileFirstName" class="form-input" value="{{ user.first_name }}">
+                        </div>
+                        <div class="form-group-material">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" id="profileLastName" class="form-input" value="{{ user.last_name }}">
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group-material">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="profileEmail" class="form-input" value="{{ user.email }}">
+                        </div>
+                        <div class="form-group-material">
+                            <label class="form-label">Contact Phone</label>
+                            <input type="text" id="profilePhone" class="form-input" value="{{ profile.phone }}">
+                        </div>
+                    </div>
+                    <div class="form-group-material">
+                        <label class="form-label">Primary Delivery Address</label>
+                        <input type="text" id="profileLocation" class="form-input" value="{{ profile.farm_location }}">
+                    </div>
+                    <button type="submit" class="btn-primary-action" style="align-self: flex-start; margin-top: 10px;">
+                        <span class="material-symbols-outlined">save</span>
+                        Save Profile Updates
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-customer-settings' %}active{% endif %}" id="tab-customer-settings">
+            <div style="background: white; border-radius: 16px; padding: 26px; border: 1px solid var(--border-light); max-width: 600px;">
+                <h3>Customer Preferences</h3>
+                <p style="color: #64748b; font-size: 0.88rem; margin: 8px 0 20px 0;">Control automated notifications and harvest alerts.</p>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Daily Field Photo Notifications</strong>
+                            <p style="font-size: 0.8rem; color: #64748b;">Get notified when your subscribed farmer logs a field photo</p>
+                        </div>
+                        <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #0284c7;">
+                    </div>
+                    <div style="padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Harvest Ready WhatsApp Alerts</strong>
+                            <p style="font-size: 0.8rem; color: #64748b;">Receive dispatch reminders 3 days before estimated harvest</p>
+                        </div>
+                        <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #0284c7;">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ================= MODAL: SUBSCRIBE / PRE-ORDER CROP ================= -->
+<div class="modal-backdrop hidden" id="subscribeModal">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title-wrap">
+                <span class="material-symbols-outlined modal-icon" style="color: #0284c7;">bookmark_added</span>
+                <h3 id="modalSubTitle">Pre-Order Clean Farm Harvest</h3>
+            </div>
+            <button type="button" class="btn-close-modal" onclick="closeModal('subscribeModal')">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="subscribeForm" class="modal-form">
+            <input type="hidden" id="subPlotId" name="plot_id">
+
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label class="form-label">Pre-Order Quantity (kg)</label>
+                    <input type="number" id="subQuantity" name="quantity_kg" class="form-input" value="10" min="1" max="500" step="1" oninput="updateSubBill()" required>
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Estimated Total Bill</label>
+                    <div id="subBillDisplay" class="bill-display-badge">₹400</div>
+                </div>
+            </div>
+
+            <div class="form-group-material">
+                <label class="form-label">Delivery Destination Address</label>
+                <input type="text" id="subAddress" name="delivery_address" class="form-input" value="{{ profile.farm_location|default:'Chennai, Tamil Nadu' }}" required>
+            </div>
+
+            <div class="form-group-material">
+                <label class="form-label">Contact Phone</label>
+                <input type="tel" id="subPhone" name="phone" class="form-input" value="{{ profile.phone|default:'+91 98765 43210' }}" required>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel-modal" onclick="closeModal('subscribeModal')">Cancel</button>
+                <button type="submit" class="btn-primary-action" style="background: #0284c7;">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Confirm Direct Farm Pre-Order
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

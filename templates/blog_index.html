@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}AgriSense AI Editorial — Modern Agronomy, AI & Sustainable Farming{% endblock %}
+
+{% block content %}
+<!-- Top App Bar Navigation -->
+<header class="app-bar">
+    <div class="app-bar-content">
+        <a href="/" class="app-brand" style="text-decoration: none;">
+            <div class="brand-logo-icon">
+                <span class="material-symbols-outlined">psychiatry</span>
+            </div>
+            <div class="brand-titles">
+                <span class="brand-name">AgriSense <span class="badge-tag">AI</span></span>
+                <span class="brand-tagline">Editorial & Farmer Journals</span>
+            </div>
+        </a>
+
+        <div class="app-bar-actions">
+            {% if user.is_authenticated %}
+                {% if user.profile.role == 'farmer' %}
+                <a href="/farmer/?tab=tab-farmer-blog" class="btn-primary-action" style="text-decoration: none;">
+                    <span class="material-symbols-outlined">edit_note</span>
+                    Write Article
+                </a>
+                <a href="/farmer/" class="btn-secondary-action" style="text-decoration: none;">Farmer Dashboard</a>
+                {% elif user.profile.role == 'admin' or user.is_staff %}
+                <a href="/admin-portal/?tab=tab-admin-blog" class="btn-primary-action" style="text-decoration: none;">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                    Admin Editorial
+                </a>
+                {% else %}
+                <a href="/customer/" class="btn-secondary-action" style="text-decoration: none;">Customer Portal</a>
+                {% endif %}
+            {% else %}
+            <a href="/login/farmer/" class="btn-secondary-action" style="text-decoration: none;">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; width: 100%;">
+    <!-- Blog Hero / Category Filter Bar -->
+    <div style="text-align: center; margin-bottom: 40px;">
+        <span style="font-size: 0.85rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.08em; background: #dcfce7; padding: 4px 14px; border-radius: 20px;">
+            The AgriSense Publication
+        </span>
+        <h1 style="font-size: 2.6rem; font-weight: 800; color: #172b21; margin: 12px 0 8px 0; letter-spacing: -0.02em;">
+            Stories from the Soil & the Code
+        </h1>
+        <p style="color: #64748b; font-size: 1.1rem; max-width: 650px; margin: 0 auto;">
+            Practical agronomy breakthroughs, Random Forest AI modeling insights, and authentic cultivation journals direct from growers.
+        </p>
+
+        <!-- Search Bar -->
+        <form method="GET" action="/blog/" style="max-width: 500px; margin: 24px auto 0 auto; display: flex; gap: 8px;">
+            <input type="text" name="q" value="{{ search_query }}" placeholder="Search articles on soil, pests, AI, climate..." class="form-input" style="border-radius: 30px; padding: 12px 20px;">
+            <button type="submit" class="btn-primary-action" style="border-radius: 30px; padding: 12px 22px;">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+        </form>
+
+        <!-- Category Filters -->
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px;">
+            <a href="/blog/" style="text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; {% if not selected_category and not crop_based %}background: #166534; color: white;{% else %}background: white; color: #475569; border: 1px solid #e2e8f0;{% endif %}">
+                All Stories
+            </a>
+            <a href="/blog/?crop_based=1" style="text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; {% if crop_based %}background: #166534; color: white;{% else %}background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;{% endif %}">
+                <span class="material-symbols-outlined" style="font-size: 16px;">psychiatry</span>
+                Based on Active Crops
+            </a>
+            {% for cat in categories %}
+            <a href="/blog/?category={{ cat.slug }}" style="text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; {% if selected_category == cat.slug %}background: #166534; color: white;{% else %}background: white; color: #475569; border: 1px solid #e2e8f0;{% endif %}">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Featured Story Banner -->
+    {% if featured_post and not search_query and not selected_category %}
+    <div style="background: white; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 0;">
+        <img src="{{ featured_post.cover_image }}" alt="{{ featured_post.title }}" style="width: 100%; height: 100%; min-height: 340px; object-fit: cover;">
+        <div style="padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="background: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 12px;">FEATURED JOURNAL</span>
+                <span style="font-size: 0.8rem; color: #64748b;">{{ featured_post.read_time_minutes }} min read</span>
+            </div>
+            <h2 style="font-size: 1.8rem; font-weight: 800; color: #172b21; line-height: 1.25;">
+                <a href="/blog/{{ featured_post.slug }}/" style="color: inherit; text-decoration: none;">{{ featured_post.title }}</a>
+            </h2>
+            <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">
+                {{ featured_post.summary }}
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 14px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #166534; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                        {{ featured_post.author.username|first|upper }}
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; font-weight: 700;">{{ featured_post.author.get_full_name|default:featured_post.author.username }}</div>
+                        <div style="font-size: 0.75rem; color: #64748b;">{{ featured_post.created_at|date:"M d, Y" }}</div>
+                    </div>
+                </div>
+                <a href="/blog/{{ featured_post.slug }}/" class="btn-primary-action" style="padding: 8px 16px; font-size: 0.85rem; text-decoration: none;">
+                    Read Article →
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Article Cards Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px;">
+        {% for post in posts %}
+        <article style="background: white; border-radius: 16px; border: 1px solid var(--border-light); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+            <a href="/blog/{{ post.slug }}/" style="display: block; overflow: hidden; height: 190px;">
+                <img src="{{ post.cover_image }}" alt="{{ post.title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+            </a>
+            <div style="padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.75rem; font-weight: 700; color: #166534; background: #ecfdf5; padding: 2px 8px; border-radius: 10px;">
+                        {{ post.category.name|default:"Agronomy" }}
+                    </span>
+                    <span style="font-size: 0.75rem; color: #94a3b8;">{{ post.read_time_minutes }} min read</span>
+                </div>
+                <h3 style="font-size: 1.25rem; font-weight: 800; color: #172b21; line-height: 1.35;">
+                    <a href="/blog/{{ post.slug }}/" style="color: inherit; text-decoration: none;">{{ post.title }}</a>
+                </h3>
+                {% if post.crop_plot %}
+                <div style="display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: #166534; font-weight: 700; background: #f0fdf4; padding: 3px 8px; border-radius: 6px; border: 1px solid #bbf7d0; width: fit-content;">
+                    <span class="material-symbols-outlined" style="font-size: 14px;">psychiatry</span>
+                    Based on Crop: {{ post.crop_plot.crop_name }}
+                </div>
+                {% endif %}
+                <p style="color: #64748b; font-size: 0.88rem; line-height: 1.5; flex: 1;">
+                    {{ post.summary|truncatewords:20 }}
+                </p>
+                <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f8fafc; padding-top: 14px; margin-top: 6px;">
+                    <span style="font-size: 0.78rem; color: #64748b;">By <strong>{{ post.author.username }}</strong> • {{ post.created_at|date:"M d" }}</span>
+                    <a href="/blog/{{ post.slug }}/" style="font-size: 0.82rem; font-weight: 700; color: #166534; text-decoration: none;">Read Story →</a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state-large" style="grid-column: 1 / -1;">
+            <span class="material-symbols-outlined">menu_book</span>
+            <h3>No Articles Found</h3>
+            <p>Try searching with another keyword or explore all categories.</p>
+            <a href="/blog/" class="btn-primary-action" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                View All Articles
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination Controls -->
+    {% if page_obj.has_other_pages %}
+    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 40px;">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}" class="btn-secondary-action" style="text-decoration: none;">← Previous</a>
+        {% endif %}
+        <span style="padding: 8px 16px; background: white; border-radius: 8px; border: 1px solid var(--border-light); font-weight: 600; font-size: 0.88rem;">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}" class="btn-secondary-action" style="text-decoration: none;">Next →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

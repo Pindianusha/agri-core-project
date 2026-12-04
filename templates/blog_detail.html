@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — AgriSense Editorial{% endblock %}
+
+{% block content %}
+<!-- Top App Bar Navigation -->
+<header class="app-bar">
+    <div class="app-bar-content">
+        <a href="/blog/" class="app-brand" style="text-decoration: none;">
+            <div class="brand-logo-icon">
+                <span class="material-symbols-outlined">psychiatry</span>
+            </div>
+            <div class="brand-titles">
+                <span class="brand-name">AgriSense <span class="badge-tag">AI</span></span>
+                <span class="brand-tagline">Editorial Journal</span>
+            </div>
+        </a>
+
+        <div class="app-bar-actions">
+            <a href="/blog/" class="btn-secondary-action" style="text-decoration: none;">
+                <span class="material-symbols-outlined">arrow_back</span>
+                All Articles
+            </a>
+            {% if user.is_authenticated %}
+                {% if user.profile.role == 'farmer' %}
+                <a href="/farmer/" class="btn-primary-action" style="text-decoration: none;">Farmer Dashboard</a>
+                {% elif user.profile.role == 'admin' or user.is_staff %}
+                <a href="/admin-portal/" class="btn-primary-action" style="text-decoration: none;">Admin Console</a>
+                {% else %}
+                <a href="/customer/" class="btn-primary-action" style="text-decoration: none;">Customer Portal</a>
+                {% endif %}
+            {% else %}
+            <a href="/login/customer/" class="btn-primary-action" style="text-decoration: none;">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<article style="max-width: 820px; margin: 40px auto; padding: 0 20px;">
+    <!-- Article Header -->
+    <header style="margin-bottom: 30px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+            <span style="font-size: 0.8rem; font-weight: 700; color: #166534; background: #dcfce7; padding: 4px 12px; border-radius: 20px;">
+                {{ post.category.name|default:"Smart Agriculture" }}
+            </span>
+            <span style="color: #94a3b8; font-size: 0.85rem;">•</span>
+            <span style="color: #64748b; font-size: 0.85rem;">{{ post.read_time_minutes }} min read</span>
+            <span style="color: #94a3b8; font-size: 0.85rem;">•</span>
+            <span style="color: #64748b; font-size: 0.85rem;">{{ post.views_count }} views</span>
+        </div>
+
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: #172b21; line-height: 1.25; letter-spacing: -0.02em;">
+            {{ post.title }}
+        </h1>
+
+        {% if post.crop_plot %}
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 8px 16px; border-radius: 8px; width: fit-content;">
+            <span class="material-symbols-outlined" style="color: #166534; font-size: 20px;">psychiatry</span>
+            <span style="font-size: 0.9rem; font-weight: 700; color: #166534;">
+                Written from Active Field Cultivation: {{ post.crop_plot.crop_name }} ({{ post.crop_plot.variety }}) • Day {{ post.crop_plot.days_elapsed }} of {{ post.crop_plot.duration_days }}
+            </span>
+        </div>
+        {% endif %}
+
+        <p style="font-size: 1.2rem; color: #475569; line-height: 1.5; margin-top: 14px; font-weight: 400;">
+            {{ post.summary }}
+        </p>
+
+        <!-- Author Byline -->
+        <div style="display: flex; align-items: center; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <div style="width: 46px; height: 46px; border-radius: 50%; background: #166534; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;">
+                {{ post.author.username|first|upper }}
+            </div>
+            <div>
+                <div style="font-size: 1rem; font-weight: 700; color: #0f172a;">
+                    {{ post.author.get_full_name|default:post.author.username }}
+                </div>
+                <div style="font-size: 0.82rem; color: #64748b;">
+                    Published on {{ post.created_at|date:"F d, Y" }}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cover Image -->
+    {% if post.cover_image %}
+    <div style="border-radius: 18px; overflow: hidden; margin-bottom: 36px; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">
+        <img src="{{ post.cover_image }}" alt="{{ post.title }}" style="width: 100%; max-height: 460px; object-fit: cover;">
+    </div>
+    {% endif %}
+
+    <!-- Article Content -->
+    <div class="article-body-text" style="font-size: 1.12rem; line-height: 1.85; color: #2d3748; white-space: pre-line;">
+        {{ post.content }}
+    </div>
+
+    <!-- Related Articles -->
+    {% if related_posts %}
+    <section style="margin-top: 60px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+        <h3 style="font-size: 1.35rem; font-weight: 800; color: #172b21; margin-bottom: 20px;">Related Stories in {{ post.category.name }}</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;">
+            {% for r in related_posts %}
+            <a href="/blog/{{ r.slug }}/" style="text-decoration: none; background: white; border-radius: 12px; padding: 14px; border: 1px solid var(--border-light); display: flex; flex-direction: column; gap: 8px;">
+                <h4 style="font-size: 0.95rem; font-weight: 700; color: #172b21; line-height: 1.35;">{{ r.title }}</h4>
+                <span style="font-size: 0.75rem; color: #64748b;">{{ r.read_time_minutes }} min read • By {{ r.author.username }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</article>
+{% endblock %}

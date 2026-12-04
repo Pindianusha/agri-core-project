@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgriSense AI — Precision Agriculture & Farm ERP{% endblock %}</title>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <!-- Modern App Styles -->
+    <link rel="stylesheet" href="/static/styles.css?v=20261101_v8">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="material-theme {% block body_class %}{% endblock %}">
+
+    <!-- Mobile Drawer Overlay Backdrop -->
+    <div class="sidebar-drawer-backdrop" id="sidebarDrawerBackdrop" title="Click to close sidebar"></div>
+
+    <!-- Django Messages Framework Container -->
+    {% if messages %}
+    <div class="django-messages-container" id="djangoMessagesContainer">
+        {% for message in messages %}
+        <div class="django-alert-banner alert-{{ message.tags|default:'info' }}">
+            <span class="material-symbols-outlined">
+                {% if message.tags == 'error' %}error{% elif message.tags == 'success' %}check_circle{% else %}info{% endif %}
+            </span>
+            <span>{{ message }}</span>
+            <button type="button" class="btn-close-alert" onclick="this.parentElement.remove()">×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+
+    <!-- ================= FLOATING AGRISMART AI CHAT BUBBLE ================= -->
+    <button type="button" class="floating-chat-trigger" id="chat-trigger-btn" title="Open AgriSmart AI Advisor">
+        <span class="material-symbols-outlined chat-icon-open">forum</span>
+        <span class="material-symbols-outlined chat-icon-close hidden">close</span>
+        <span class="chat-trigger-label">Ask AgriSmart AI</span>
+        <span class="chat-live-dot"></span>
+    </button>
+
+    <div class="chat-bubble-window hidden" id="chat-bubble-window">
+        <div class="chat-window-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar-wrap">
+                    <span class="material-symbols-outlined">psychiatry</span>
+                </div>
+                <div>
+                    <h3 class="chat-title">AgriSmart AI</h3>
+                    <span class="chat-status">
+                        <span class="status-indicator"></span>
+                        Precision Farming Advisor
+                    </span>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button type="button" class="btn-chat-action" id="btn-clear-chat" title="Clear chat history">
+                    <span class="material-symbols-outlined">delete_sweep</span>
+                </button>
+                <button type="button" class="btn-chat-action" id="btn-minimize-chat" title="Minimize chat">
+                    <span class="material-symbols-outlined">expand_more</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-window-body" id="chatbox">
+            <!-- Messages populated dynamically -->
+        </div>
+
+        <div class="chat-window-footer">
+            <input
+                type="text"
+                class="chat-text-input"
+                id="messageInput"
+                placeholder="Ask about crops, soil, pests, weather..."
+                autocomplete="off"
+            />
+            <button type="button" class="chat-send-button" id="sendButton" title="Send Message">
+                <span class="material-symbols-outlined">send</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/script.js?v=20261101_v8"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

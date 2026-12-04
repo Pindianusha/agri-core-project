@@ -1,0 +1,989 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Console & Operations Control — AgriSense AI{% endblock %}
+
+{% block content %}
+<div class="sidebar-layout-container">
+    <!-- ================= MOBILE PORTAL TOPBAR ================= -->
+    <div class="mobile-portal-topbar">
+        <button type="button" class="btn-hamburger-drawer" id="btnMobileHamburger" title="Open Navigation Drawer">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="mobile-topbar-brand">
+            <span class="material-symbols-outlined" style="color: #4f46e5;">shield_person</span>
+            <span>AgriSense Operations</span>
+        </div>
+        <a href="/logout/" class="btn-logout-icon" title="Log Out">
+            <span class="material-symbols-outlined">logout</span>
+        </a>
+    </div>
+
+    <!-- ================= PERSISTENT LEFT SIDEBAR ================= -->
+    <aside class="app-sidebar" id="appSidebar">
+        <!-- Sidebar Brand -->
+        <div class="sidebar-header">
+            <div class="sidebar-brand-badge admin-badge">
+                <span class="material-symbols-outlined">shield_person</span>
+            </div>
+            <div class="sidebar-brand-text">
+                <span class="brand-title">AgriSense <span class="badge-tag">AI</span></span>
+                <span class="brand-role-indicator">Admin & Operations</span>
+            </div>
+            <button type="button" class="btn-sidebar-collapse-toggle" id="btnToggleSidebarCollapse" title="Toggle Sidebar Expand / Collapse">
+                <span class="material-symbols-outlined">menu_open</span>
+            </button>
+            <button type="button" class="btn-close-sidebar-drawer" id="btnCloseDrawer" title="Close Drawer">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Comprehensive Admin Sidebar Navigation per Specification -->
+        <nav class="sidebar-nav">
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-overview' %}active{% endif %}" data-tab="tab-admin-overview">
+                <span class="material-symbols-outlined nav-icon">dashboard</span>
+                <span class="nav-label">Overview Dashboard</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-users' %}active{% endif %}" data-tab="tab-admin-users">
+                <span class="material-symbols-outlined nav-icon">manage_accounts</span>
+                <span class="nav-label">User Management</span>
+                <span class="nav-pill-badge">{{ total_users_count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-farmers' %}active{% endif %}" data-tab="tab-admin-farmers">
+                <span class="material-symbols-outlined nav-icon">agriculture</span>
+                <span class="nav-label">Farmer Management</span>
+                <span class="nav-pill-badge">{{ farmers_count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-customers' %}active{% endif %}" data-tab="tab-admin-customers">
+                <span class="material-symbols-outlined nav-icon">groups</span>
+                <span class="nav-label">Customer Management</span>
+                <span class="nav-pill-badge">{{ customers_count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-roles' %}active{% endif %}" data-tab="tab-admin-roles">
+                <span class="material-symbols-outlined nav-icon">security</span>
+                <span class="nav-label">Role & Permission</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-croplib' %}active{% endif %}" data-tab="tab-admin-croplib">
+                <span class="material-symbols-outlined nav-icon">menu_book</span>
+                <span class="nav-label">Crop Library Master</span>
+                <span class="nav-pill-badge">{{ crop_library.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-plots' %}active{% endif %}" data-tab="tab-admin-plots">
+                <span class="material-symbols-outlined nav-icon">grass</span>
+                <span class="nav-label">All Active Farmer Plots</span>
+                <span class="nav-pill-badge">{{ active_plots_count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-supplies' %}active{% endif %}" data-tab="tab-admin-supplies">
+                <span class="material-symbols-outlined nav-icon">inventory</span>
+                <span class="nav-label">Supplies & CRM Catalog</span>
+                <span class="nav-pill-badge">{{ supplies.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-orders' %}active{% endif %}" data-tab="tab-admin-orders">
+                <span class="material-symbols-outlined nav-icon">shopping_bag</span>
+                <span class="nav-label">Orders & Pre-Orders</span>
+                <span class="nav-pill-badge">{{ total_orders_count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-subs' %}active{% endif %}" data-tab="tab-admin-subs">
+                <span class="material-symbols-outlined nav-icon">loyalty</span>
+                <span class="nav-label">Subscription Management</span>
+                <span class="nav-pill-badge">{{ total_subs_count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-blog' %}active{% endif %}" data-tab="tab-admin-blog">
+                <span class="material-symbols-outlined nav-icon">auto_stories</span>
+                <span class="nav-label">Blog & Content Management</span>
+                <span class="nav-pill-badge">{{ all_blog_posts.count }}</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-analytics' %}active{% endif %}" data-tab="tab-admin-analytics">
+                <span class="material-symbols-outlined nav-icon">insights</span>
+                <span class="nav-label">Reports & Analytics</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-audit' %}active{% endif %}" data-tab="tab-admin-audit">
+                <span class="material-symbols-outlined nav-icon">receipt_long</span>
+                <span class="nav-label">Audit Logs</span>
+            </button>
+            <button type="button" class="sidebar-nav-item {% if active_tab == 'tab-admin-settings' %}active{% endif %}" data-tab="tab-admin-settings">
+                <span class="material-symbols-outlined nav-icon">tune</span>
+                <span class="nav-label">System Settings</span>
+            </button>
+            <a href="/admin/" target="_blank" class="sidebar-nav-link-ext">
+                <span class="material-symbols-outlined nav-icon">settings_suggest</span>
+                <span class="nav-label">Django Native Admin</span>
+                <span class="material-symbols-outlined nav-ext-icon">open_in_new</span>
+            </a>
+            <a href="/logout/" class="sidebar-nav-item" style="color: #ef4444;">
+                <span class="material-symbols-outlined nav-icon">logout</span>
+                <span class="nav-label">Logout</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar User Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-user-card">
+                <div class="user-avatar-circle admin-circle">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                </div>
+                <div class="user-info-text">
+                    <span class="user-name">{{ user.username }}</span>
+                    <span class="user-meta">Administrator</span>
+                </div>
+                <a href="/logout/" class="btn-logout-icon" title="Log Out">
+                    <span class="material-symbols-outlined">logout</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN VIEWPORT CONTENT ================= -->
+    <main class="main-viewport">
+        <!-- Breadcrumb -->
+        <div class="portal-breadcrumb">
+            <a href="/">AgriSense AI</a>
+            <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+            <span>Operations Console</span>
+        </div>
+
+        <!-- Top Context Header -->
+        <div class="viewport-header">
+            <div>
+                <h1 class="viewport-title" id="tabTitle">Overview Dashboard</h1>
+                <p class="viewport-subtitle">Comprehensive administrative controls, user management, agronomy library, and platform governance.</p>
+            </div>
+            <div class="viewport-actions">
+                <button type="button" class="btn-primary-action" id="btnOpenNewCropLibModal">
+                    <span class="material-symbols-outlined">add_box</span>
+                    Add Crop to Library
+                </button>
+                <button type="button" class="btn-secondary-action" id="btnOpenNewSupplyModal">
+                    <span class="material-symbols-outlined">post_add</span>
+                    Add Supply Product
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: OVERVIEW DASHBOARD -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-overview' %}active{% endif %}" id="tab-admin-overview">
+            <div class="admin-stats-summary-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px;">
+                <div style="background: white; border-radius: 14px; padding: 20px; border: 1px solid var(--border-light); display: flex; align-items: center; gap: 14px;">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: #dcfce7; color: #166534; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">people</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Total Users</span>
+                        <h3 style="font-size: 1.5rem; font-weight: 800; color: #172b21;">{{ total_users_count }}</h3>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 14px; padding: 20px; border: 1px solid var(--border-light); display: flex; align-items: center; gap: 14px;">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">agriculture</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Registered Farmers</span>
+                        <h3 style="font-size: 1.5rem; font-weight: 800; color: #172b21;">{{ farmers_count }}</h3>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 14px; padding: 20px; border: 1px solid var(--border-light); display: flex; align-items: center; gap: 14px;">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">grass</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Active Plots</span>
+                        <h3 style="font-size: 1.5rem; font-weight: 800; color: #172b21;">{{ active_plots_count }}</h3>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 14px; padding: 20px; border: 1px solid var(--border-light); display: flex; align-items: center; gap: 14px;">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">payments</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Platform Revenue</span>
+                        <h3 style="font-size: 1.5rem; font-weight: 800; color: #172b21;">₹{{ revenue_estimate|floatformat:0 }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent System Audit & Actions -->
+            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                <h3>Recent System Activities</h3>
+                <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+                    {% for log in audit_logs|slice:":6" %}
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #f8fafc; border-radius: 8px;">
+                        <div>
+                            <strong>{{ log.action }}</strong>
+                            <span style="color: #64748b; font-size: 0.85rem; margin-left: 8px;">{{ log.target }}</span>
+                        </div>
+                        <span style="font-size: 0.78rem; color: #94a3b8;">{{ log.timestamp|timesince }} ago by {{ log.actor.username|default:"System" }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: USER MANAGEMENT (Search, Filter, Role Assignment, Status) -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-users' %}active{% endif %}" id="tab-admin-users">
+            <div class="admin-table-container">
+                <div class="table-head-row">
+                    <div>
+                        <h3>Platform Registered Accounts ({{ all_users.count }})</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Search, view profiles, assign permissions, and activate/deactivate accounts.</p>
+                    </div>
+                    <input type="text" class="table-search-input" id="userTableSearch" placeholder="Search by name, email, role..." onkeyup="filterUsersTable(this.value)">
+                </div>
+
+                <div class="table-scroll-wrapper">
+                    <table class="admin-data-table" id="adminUsersTable">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Current Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in all_users %}
+                            <tr id="user-row-{{ u.id }}">
+                                <td>
+                                    <strong>{{ u.username }}</strong>
+                                    {% if u.get_full_name %}<div style="font-size: 0.75rem; color: #64748b;">{{ u.get_full_name }}</div>{% endif %}
+                                </td>
+                                <td>{{ u.email|default:"No email registered" }}</td>
+                                <td>
+                                    <select onchange="changeUserRole('{{ u.id }}', this.value)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.82rem; font-weight: 600;">
+                                        <option value="farmer" {% if u.profile.role == 'farmer' %}selected{% endif %}>Farmer</option>
+                                        <option value="customer" {% if u.profile.role == 'customer' %}selected{% endif %}>Customer</option>
+                                        <option value="admin" {% if u.profile.role == 'admin' %}selected{% endif %}>Administrator</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-pill status-{% if u.is_active %}active{% else %}inactive{% endif %}">
+                                        {% if u.is_active %}Active{% else %}Suspended{% endif %}
+                                    </span>
+                                </td>
+                                <td>{{ u.date_joined|date:"M d, Y" }}</td>
+                                <td>{{ u.last_login|date:"M d, H:i"|default:"Never" }}</td>
+                                <td>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="btn-cancel-modal" onclick="toggleUserActive('{{ u.id }}', {{ u.is_active|yesno:'true,false' }})" style="padding: 4px 8px; font-size: 0.75rem;">
+                                            {% if u.is_active %}Suspend{% else %}Activate{% endif %}
+                                        </button>
+                                        {% if u != user %}
+                                        <button type="button" class="btn-cancel-modal" onclick="deleteUserAdmin('{{ u.id }}', '{{ u.username|escapejs }}')" style="padding: 4px 8px; font-size: 0.75rem; color: #ef4444;">
+                                            Delete
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: FARMER MANAGEMENT -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-farmers' %}active{% endif %}" id="tab-admin-farmers">
+            <div class="admin-table-container">
+                <h3>Registered Farmers Directory ({{ all_farmers.count }})</h3>
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Farmer Name</th>
+                                <th>Contact & Location</th>
+                                <th>Acreage</th>
+                                <th>Active Crops</th>
+                                <th>Total Logs Posted</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for f in all_farmers %}
+                            <tr>
+                                <td><strong>{{ f.username }}</strong> ({{ f.get_full_name }})</td>
+                                <td>{{ f.profile.phone }} • {{ f.profile.farm_location }}</td>
+                                <td>{{ f.profile.farm_size_acres }} Acres</td>
+                                <td>{{ f.crop_plots.count }} Plots</td>
+                                <td>{{ f.crop_plots.all|length }}</td>
+                                <td><span class="status-pill status-{% if f.is_active %}active{% else %}inactive{% endif %}">{% if f.is_active %}Verified{% else %}Suspended{% endif %}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: CUSTOMER MANAGEMENT -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-customers' %}active{% endif %}" id="tab-admin-customers">
+            <div class="admin-table-container">
+                <h3>Direct Consumers & Subscribing Buyers ({{ all_customers.count }})</h3>
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Contact & Delivery Hub</th>
+                                <th>Crop Subscriptions</th>
+                                <th>Supply Purchases</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in all_customers %}
+                            <tr>
+                                <td><strong>{{ c.username }}</strong></td>
+                                <td>{{ c.profile.phone }} • {{ c.profile.farm_location }}</td>
+                                <td>{{ c.subscriptions.count }} active</td>
+                                <td>{{ c.supply_orders.count }} orders</td>
+                                <td>{{ c.date_joined|date:"M d, Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: ROLE & PERMISSION MANAGEMENT -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-roles' %}active{% endif %}" id="tab-admin-roles">
+            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                <h3>Role-Based Access Control (RBAC) Architecture</h3>
+                <p style="color: #64748b; font-size: 0.88rem; margin: 8px 0 20px 0;">Backend enforcement matrix ensuring data privacy, safe deletions, and role clearance.</p>
+                
+                <div class="table-scroll-wrapper">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Access Rights</th>
+                                <th>Data Ownership Boundary</th>
+                                <th>Administrative Privileges</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status-pill status-active">Administrator</span></td>
+                                <td>Full System Access (Master Library, CRM catalog, user roles, logs)</td>
+                                <td>Platform-wide read & write access</td>
+                                <td>Grant/revoke roles, modify platform constants</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-pill status-pending">Farmer</span></td>
+                                <td>Plot CRUD, timeline logging, crop predictor, CRM purchases, own blogs</td>
+                                <td>Only crops, photos, and stories created by author</td>
+                                <td>No access to admin consoles or other farmers' logs</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-pill status-delivered">Customer / Buyer</span></td>
+                                <td>Public feed viewing, direct farm subscriptions, supply cart purchases</td>
+                                <td>Only own orders, addresses, and subscription receipts</td>
+                                <td>No farmer plot editing or admin controls</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: CROP LIBRARY MASTER (CRUD) -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-croplib' %}active{% endif %}" id="tab-admin-croplib">
+            <div class="admin-table-container">
+                <div class="table-head-row">
+                    <h3>Registered Scientific Crops Master ({{ crop_library.count }})</h3>
+                    <input type="text" class="table-search-input" placeholder="Search crops..." onkeyup="filterAdminCropTable(this.value)">
+                </div>
+
+                <div class="table-scroll-wrapper">
+                    <table class="admin-data-table" id="adminCropTable">
+                        <thead>
+                            <tr>
+                                <th>Crop Name</th>
+                                <th>Category / Season</th>
+                                <th>Optimal N-P-K</th>
+                                <th>Ideal pH</th>
+                                <th>Water & Duration</th>
+                                <th>Market Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for crop in crop_library %}
+                            <tr id="crop-row-{{ crop.id }}">
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="font-size: 20px;">{{ crop.emoji }}</span>
+                                        <strong>{{ crop.name }}</strong>
+                                    </div>
+                                </td>
+                                <td>{{ crop.category }} • {{ crop.season }}</td>
+                                <td><strong>{{ crop.npk_n|floatformat:0 }}-{{ crop.npk_p|floatformat:0 }}-{{ crop.npk_k|floatformat:0 }}</strong></td>
+                                <td>{{ crop.optimal_ph }}</td>
+                                <td>{{ crop.water_need }} ({{ crop.duration }})</td>
+                                <td>{{ crop.market_value }}</td>
+                                <td>
+                                    <button type="button" class="btn-cancel-modal" onclick="deleteCropLibAdmin('{{ crop.id }}', '{{ crop.name|escapejs }}')" style="padding: 4px 8px; font-size: 0.75rem; color: #ef4444;">Delete</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 7: ALL ACTIVE FARMER PLOTS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-plots' %}active{% endif %}" id="tab-admin-plots">
+            <div class="admin-table-container">
+                <h3>All Active Farmer Cultivation Plots ({{ all_plots.count }})</h3>
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Plot #</th>
+                                <th>Crop & Variety</th>
+                                <th>Farmer</th>
+                                <th>Day Progress</th>
+                                <th>Harvest Target</th>
+                                <th>Acreage</th>
+                                <th>Subscribers</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for plot in all_plots %}
+                            <tr>
+                                <td>#{{ plot.id }}</td>
+                                <td><strong>{{ plot.crop_name }}</strong></td>
+                                <td>{{ plot.farmer.username }}</td>
+                                <td>Day {{ plot.days_elapsed }} / {{ plot.duration_days }} ({{ plot.progress_percent }}%)</td>
+                                <td>{{ plot.expected_harvest_date|date:"M d, Y"|default:"TBD" }}</td>
+                                <td>{{ plot.acreage }} Acres</td>
+                                <td>{{ plot.subscribers.count }} buyers</td>
+                                <td><span class="status-pill status-{{ plot.status }}">{{ plot.get_status_display }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 8: SUPPLIES & PRODUCT MANAGEMENT (CRUD) -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-supplies' %}active{% endif %}" id="tab-admin-supplies">
+            <div class="admin-table-container">
+                <div class="table-head-row">
+                    <h3>Supplies Catalog & Inventory Control ({{ supplies.count }})</h3>
+                </div>
+                <div class="table-scroll-wrapper">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Product Title</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Unit</th>
+                                <th>In-Stock</th>
+                                <th>Active</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in supplies %}
+                            <tr id="prod-row-{{ p.id }}">
+                                <td><strong>{{ p.title }}</strong></td>
+                                <td>{{ p.get_category_display }}</td>
+                                <td>₹{{ p.price }}</td>
+                                <td>{{ p.unit }}</td>
+                                <td><strong>{{ p.stock }}</strong></td>
+                                <td><span class="status-pill status-{% if p.is_active %}active{% else %}inactive{% endif %}">{% if p.is_active %}Active{% else %}Archived{% endif %}</span></td>
+                                <td>
+                                    <button type="button" class="btn-cancel-modal" onclick="deleteSupplyProductAdmin('{{ p.id }}', '{{ p.title|escapejs }}')" style="padding: 4px 8px; font-size: 0.75rem; color: #ef4444;">Delete</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 9: ORDERS & PRE-ORDERS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-orders' %}active{% endif %}" id="tab-admin-orders">
+            <div class="admin-table-container">
+                <h3>Customer & Farmer Purchases ({{ all_orders.count }})</h3>
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Buyer</th>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Current Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ord in all_orders %}
+                            <tr>
+                                <td>#{{ ord.id }}</td>
+                                <td>{{ ord.user.username }}</td>
+                                <td><strong>{{ ord.product.title }}</strong></td>
+                                <td>{{ ord.quantity }}</td>
+                                <td>₹{{ ord.total_price }}</td>
+                                <td><span class="status-pill status-{{ ord.status }}">{{ ord.get_status_display }}</span></td>
+                                <td>
+                                    <select onchange="updateAdminOrderStatus('{{ ord.id }}', this.value)" style="padding: 4px 6px; font-size: 0.75rem; border-radius: 6px;">
+                                        <option value="pending" {% if ord.status == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="confirmed" {% if ord.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                                        <option value="shipped" {% if ord.status == 'shipped' %}selected{% endif %}>Shipped</option>
+                                        <option value="delivered" {% if ord.status == 'delivered' %}selected{% endif %}>Delivered</option>
+                                        <option value="cancelled" {% if ord.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="7" style="text-align: center; color: #64748b; padding: 24px;">No transactions recorded.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 10: SUBSCRIPTION MANAGEMENT -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-subs' %}active{% endif %}" id="tab-admin-subs">
+            <div class="admin-table-container">
+                <h3>Crop Subscriptions & Direct Farm Contracts ({{ all_subscriptions.count }})</h3>
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Farmer</th>
+                                <th>Crop Plot</th>
+                                <th>Quantity</th>
+                                <th>Contract Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in all_subscriptions %}
+                            <tr>
+                                <td><strong>{{ s.customer.username }}</strong></td>
+                                <td>{{ s.crop_plot.farmer.username }}</td>
+                                <td>{{ s.crop_plot.crop_name }}</td>
+                                <td>{{ s.quantity_kg }} kg</td>
+                                <td>₹{{ s.total_price }}</td>
+                                <td><span class="status-pill status-active">{{ s.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 11: BLOG & CONTENT MANAGEMENT -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-blog' %}active{% endif %}" id="tab-admin-blog">
+            <div class="admin-table-container">
+                <div class="table-head-row">
+                    <div>
+                        <h3>Articles & Content Moderation ({{ all_blog_posts.count }})</h3>
+                        <p style="font-size: 0.85rem; color: #64748b;">Review submitted farmer articles, publish/unpublish, and manage featured spots.</p>
+                    </div>
+                    <button type="button" class="btn-primary-action" onclick="openBlogCreateModal()">
+                        <span class="material-symbols-outlined">post_add</span>
+                        Publish Platform Story
+                    </button>
+                </div>
+
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Article Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Views</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for post in all_blog_posts %}
+                            <tr id="blog-row-{{ post.id }}">
+                                <td>
+                                    <strong>{{ post.title }}</strong>
+                                    {% if post.is_featured %}<span style="background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 6px;">FEATURED</span>{% endif %}
+                                </td>
+                                <td>{{ post.author.username }}</td>
+                                <td>{{ post.category.name|default:"General" }}</td>
+                                <td>{{ post.views_count }}</td>
+                                <td>
+                                    <select onchange="toggleAdminBlogStatus('{{ post.id }}', this.value)" style="padding: 4px 6px; font-size: 0.75rem; border-radius: 6px;">
+                                        <option value="published" {% if post.status == 'published' %}selected{% endif %}>Published</option>
+                                        <option value="draft" {% if post.status == 'draft' %}selected{% endif %}>Draft</option>
+                                        <option value="archived" {% if post.status == 'archived' %}selected{% endif %}>Archived</option>
+                                    </select>
+                                </td>
+                                <td>{{ post.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <div style="display: flex; gap: 6px;">
+                                        <a href="/blog/{{ post.slug }}/" target="_blank" class="btn-secondary-action" style="padding: 4px 8px; font-size: 0.75rem; text-decoration: none;">View</a>
+                                        <button type="button" class="btn-cancel-modal" onclick="deleteBlogPost('{{ post.id }}', '{{ post.title|escapejs }}')" style="padding: 4px 8px; font-size: 0.75rem; color: #ef4444;">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 12: REPORTS & ANALYTICS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-analytics' %}active{% endif %}" id="tab-admin-analytics">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                    <h3>User Distribution</h3>
+                    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                                <span>Farmers</span>
+                                <span>{{ farmers_count }} Users</span>
+                            </div>
+                            <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                                <div style="width: {% widthratio farmers_count total_users_count 100 %}%; height: 100%; background: #059669;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                                <span>Consumers / Buyers</span>
+                                <span>{{ customers_count }} Users</span>
+                            </div>
+                            <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                                <div style="width: {% widthratio customers_count total_users_count 100 %}%; height: 100%; background: #0284c7;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid var(--border-light);">
+                    <h3>Agronomy & Plot Fulfillment</h3>
+                    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 14px;">
+                        <div style="display: flex; justify-content: space-between; padding: 12px; background: #f8fafc; border-radius: 8px;">
+                            <span>Active Plot Operations</span>
+                            <strong>{{ active_plots_count }}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 12px; background: #f8fafc; border-radius: 8px;">
+                            <span>Total Direct Subscriptions</span>
+                            <strong>{{ total_subs_count }}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 12px; background: #f8fafc; border-radius: 8px;">
+                            <span>Farming Supply Catalog Items</span>
+                            <strong>{{ supplies.count }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 13: AUDIT LOGS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-audit' %}active{% endif %}" id="tab-admin-audit">
+            <div class="admin-table-container">
+                <h3>Security & Platform Audit Trail (Last 50 Events)</h3>
+                <div class="table-scroll-wrapper" style="margin-top: 16px;">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Actor</th>
+                                <th>Action Performed</th>
+                                <th>Target Entity</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in audit_logs %}
+                            <tr>
+                                <td>{{ a.timestamp|date:"Y-m-d H:i:s" }}</td>
+                                <td><strong>{{ a.actor.username|default:"System Engine" }}</strong></td>
+                                <td>{{ a.action }}</td>
+                                <td>{{ a.target }}</td>
+                                <td>{{ a.ip_address|default:"127.0.0.1" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" style="text-align: center; color: #64748b; padding: 24px;">No audit events recorded.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 14: SYSTEM SETTINGS -->
+        <section class="dashboard-tab-panel {% if active_tab == 'tab-admin-settings' %}active{% endif %}" id="tab-admin-settings">
+            <div style="background: white; border-radius: 16px; padding: 26px; border: 1px solid var(--border-light); max-width: 650px;">
+                <h3>Core Operations Configuration</h3>
+                <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
+                    <div style="padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Open-Meteo Satellite Feed</strong>
+                            <p style="font-size: 0.8rem; color: #64748b;">Live meteorological forecasting endpoint (Active)</p>
+                        </div>
+                        <span class="status-pill status-active">Online</span>
+                    </div>
+
+                    <div style="padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Machine Learning Inference</strong>
+                            <p style="font-size: 0.8rem; color: #64748b;">Random Forest Crop Classifier v1.0 (Loaded)</p>
+                        </div>
+                        <span class="status-pill status-active">Operational</span>
+                    </div>
+
+                    <div style="padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>Automatic Audit Logging</strong>
+                            <p style="font-size: 0.8rem; color: #64748b;">Record all administrative status and role changes</p>
+                        </div>
+                        <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #4f46e5;">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ================= MODAL: ADD NEW CROP TO LIBRARY ================= -->
+<div class="modal-backdrop hidden" id="newCropLibModal">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title-wrap">
+                <span class="material-symbols-outlined modal-icon">add_box</span>
+                <h3>Add Scientific Crop to Master Library</h3>
+            </div>
+            <button type="button" class="btn-close-modal" onclick="closeModal('newCropLibModal')">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="newCropLibForm" class="modal-form">
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label class="form-label">Crop Name</label>
+                    <input type="text" id="libCropName" class="form-input" placeholder="e.g. Millet" required>
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Category</label>
+                    <input type="text" id="libCategory" class="form-input" placeholder="e.g. Grains, Fruits, Pulses" value="Grains">
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label class="form-label">Season</label>
+                    <input type="text" id="libSeason" class="form-input" placeholder="e.g. Kharif, Rabi" value="Kharif">
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Duration</label>
+                    <input type="text" id="libDuration" class="form-input" placeholder="e.g. 100 days" value="100 days">
+                </div>
+            </div>
+
+            <div class="form-row-3">
+                <div class="form-group-material">
+                    <label class="form-label">Optimal N</label>
+                    <input type="number" id="libN" class="form-input" value="90">
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Optimal P</label>
+                    <input type="number" id="libP" class="form-input" value="45">
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Optimal K</label>
+                    <input type="number" id="libK" class="form-input" value="45">
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label class="form-label">Ideal pH Range</label>
+                    <input type="text" id="libPhRange" class="form-input" value="6.0 - 7.5">
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Market Value</label>
+                    <input type="text" id="libMarketPrice" class="form-input" value="High">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel-modal" onclick="closeModal('newCropLibModal')">Cancel</button>
+                <button type="submit" class="btn-primary-action">
+                    <span class="material-symbols-outlined">save</span>
+                    Add to Crop Library
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= MODAL: ADD SUPPLY PRODUCT ================= -->
+<div class="modal-backdrop hidden" id="newSupplyModal">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title-wrap">
+                <span class="material-symbols-outlined modal-icon">inventory</span>
+                <h3>Add Supply Product to Catalog</h3>
+            </div>
+            <button type="button" class="btn-close-modal" onclick="closeModal('newSupplyModal')">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="newSupplyForm" class="modal-form">
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label class="form-label">Product Title</label>
+                    <input type="text" id="supTitle" class="form-input" placeholder="e.g. Certified Paddy Seed" required>
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Category</label>
+                    <select id="supCategory" class="form-input">
+                        <option value="Seeds">Certified Seeds</option>
+                        <option value="Fertilizers">Bio & NPK Fertilizers</option>
+                        <option value="Tools">Drip & Machinery</option>
+                        <option value="Biocontrol">Pest & Organic Biocontrol</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row-3">
+                <div class="form-group-material">
+                    <label class="form-label">Unit Price (₹)</label>
+                    <input type="number" step="0.5" id="supPrice" class="form-input" value="450" required>
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Package Unit</label>
+                    <input type="text" id="supUnit" class="form-input" value="Bag (25kg)" required>
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Stock Qty</label>
+                    <input type="number" id="supStock" class="form-input" value="100" required>
+                </div>
+            </div>
+
+            <div class="form-group-material">
+                <label class="form-label">Description</label>
+                <textarea id="supDescription" class="form-input" rows="2" placeholder="Product specifications, purity, and application notes..."></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel-modal" onclick="closeModal('newSupplyModal')">Cancel</button>
+                <button type="submit" class="btn-primary-action">
+                    <span class="material-symbols-outlined">save</span>
+                    List Product in Store
+                </button>
+            </div>
+        </form>
+    </div>
+<!-- ================= MODAL: WRITE / EDIT BLOG POST ================= -->
+<div class="modal-backdrop hidden" id="blogAuthorModal">
+    <div class="modal-card" style="max-width: 700px;">
+        <div class="modal-head">
+            <div class="modal-title-wrap">
+                <span class="material-symbols-outlined modal-icon">edit_document</span>
+                <h3>Write & Publish Platform Story</h3>
+            </div>
+            <button type="button" class="btn-close-modal" onclick="closeModal('blogAuthorModal')">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="blogAuthorForm" class="modal-form" onsubmit="return handleBlogSubmit(event)">
+            <input type="hidden" id="blogPostId">
+            <div class="form-group-material">
+                <label class="form-label">Article Title</label>
+                <input type="text" id="blogTitle" class="form-input" placeholder="e.g. Modern Agronomy: Managing Delta Soils" required>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group-material">
+                    <label class="form-label">Article Category</label>
+                    <select id="blogCategorySelect" class="form-input">
+                        {% for c in blog_categories %}
+                        <option value="{{ c.id }}">{{ c.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group-material">
+                    <label class="form-label">Publication Status</label>
+                    <select id="blogStatusSelect" class="form-input">
+                        <option value="published">Publish Immediately</option>
+                        <option value="draft">Save as Draft</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group-material">
+                <label class="form-label">Short Summary (Teaser)</label>
+                <input type="text" id="blogSummary" class="form-input" placeholder="Brief 1-2 sentence overview for the reader...">
+            </div>
+            <div class="form-group-material">
+                <label class="form-label">Cover Image (Upload, Camera, or Image URL)</label>
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
+                    <button type="button" class="btn-primary-action" onclick="document.getElementById('blogCameraFile').click()" style="padding: 6px 14px; font-size: 0.82rem;">
+                        <span class="material-symbols-outlined">photo_camera</span> Take Photo
+                    </button>
+                    <button type="button" class="btn-secondary-action" onclick="document.getElementById('blogGalleryFile').click()" style="padding: 6px 14px; font-size: 0.82rem;">
+                        <span class="material-symbols-outlined">upload_file</span> Choose File
+                    </button>
+                    <input type="file" id="blogCameraFile" accept="image/*" capture="environment" style="display: none;" onchange="handleImageUpload(this, 'blogCover', 'blogCoverPreview')">
+                    <input type="file" id="blogGalleryFile" accept="image/*" style="display: none;" onchange="handleImageUpload(this, 'blogCover', 'blogCoverPreview')">
+                </div>
+                <input type="url" id="blogCover" class="form-input" value="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80" placeholder="https://...">
+                <img id="blogCoverPreview" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80" alt="Cover Preview" style="width: 100%; max-height: 140px; object-fit: cover; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border-light);">
+            </div>
+            <div class="form-group-material">
+                <label class="form-label">Article Content (Markdown & Rich Text)</label>
+                <textarea id="blogContent" class="form-input" rows="8" placeholder="Share agronomy observations, industry news, and guides..." required></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel-modal" onclick="closeModal('blogAuthorModal')">Cancel</button>
+                <button type="submit" class="btn-primary-action">
+                    <span class="material-symbols-outlined">publish</span>
+                    Save & Submit Article
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Quick JS helper for user table filtering -->
+<script>
+function filterUsersTable(q) {
+    q = q.toLowerCase();
+    const rows = document.querySelectorAll('#adminUsersTable tbody tr');
+    rows.forEach(r => {
+        const text = r.textContent.toLowerCase();
+        r.style.display = text.includes(q) ? '' : 'none';
+    });
+}
+function updateAdminOrderStatus(orderId, status) {
+    fetch(`/api/admin/orders/${orderId}/status/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: status })
+    }).then(r => r.json()).then(d => {
+        if (d.status === 'success') {
+            if (window.showToast) window.showToast(d.message, 'success');
+        }
+    });
+}
+</script>
+{% endblock %}

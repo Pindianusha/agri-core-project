@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense AI — Precision Crop Recommendation & Smart Agriculture</title>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <!-- Custom Material UI Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=20261101_6">
+</head>
+<body class="material-theme">
+
+    <!-- Top Material App Bar -->
+    <header class="app-bar">
+        <div class="app-bar-content">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <span class="material-symbols-outlined logo-icon">psychiatry</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">AgriSense <span class="ai-badge">AI</span></span>
+                    <span class="brand-subtitle">Smart Precision Agriculture</span>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="tab-predictor">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span>AI Predictor</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-encyclopedia">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span>Crop Library</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-weather">
+                    <span class="material-symbols-outlined">routine</span>
+                    <span>Live Weather</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-crm">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span>Farm CRM & Supplies</span>
+                </button>
+                <button class="nav-tab" data-tab="tab-history">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Farm Log</span>
+                    <span class="history-badge" id="history-count">0</span>
+                </button>
+                <button type="button" class="nav-tab" id="nav-open-chatbot-btn" title="Open AgriSmart AI Chatbot">
+                    <span class="material-symbols-outlined">forum</span>
+                    <span>AI Chatbot</span>
+                    <span class="live-pill">Live</span>
+                </button>
+            </nav>
+
+            <!-- User Auth & Profile Action -->
+            <div class="user-action-section">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span class="status-label">Model v1.0 • 99.2% Acc</span>
+                </div>
+                
+                <!-- When Logged Out -->
+                <button class="btn-material btn-login" id="open-auth-btn">
+                    <span class="material-symbols-outlined">account_circle</span>
+                    <span id="auth-btn-text">Sign In</span>
+                </button>
+
+                <!-- When Logged In -->
+                <div class="user-chip hidden" id="user-chip">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Avatar" class="user-avatar" id="user-avatar">
+                    <div class="user-meta">
+                        <span class="user-name" id="user-display-name">Farmer Rajesh</span>
+                        <span class="user-role">Lead Agronomist</span>
+                    </div>
+                    <button class="btn-icon" id="logout-btn" title="Sign Out">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- ================= TAB 1: AI PREDICTOR ================= -->
+        <section class="tab-pane active" id="tab-predictor">
+            
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <div class="hero-tag">
+                        <span class="material-symbols-outlined">eco</span>
+                        <span>Soil-Climate Optimization Engine</span>
+                    </div>
+                    <h1>Find the Most Profitable & Sustainable Crop</h1>
+                    <p>Enter your soil nutrients (N-P-K) and environmental conditions, or select a preset to get real-time recommendations powered by Random Forest ML.</p>
+                </div>
+
+                <div class="quick-weather-sync">
+                    <div class="weather-sync-card">
+                        <span class="material-symbols-outlined weather-icon">partly_cloudy_day</span>
+                        <div class="weather-sync-info">
+                            <span class="sync-title">Real-Time Climate Sync</span>
+                            <span class="sync-desc" id="weather-sync-status">Fetch current temp, humidity & rain</span>
+                        </div>
+                        <button class="btn-material btn-tonal" id="btn-sync-weather">
+                            <span class="material-symbols-outlined">my_location</span>
+                            <span>Auto-Fill Climate</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Preset Chips -->
+            <div class="preset-section">
+                <div class="preset-header">
+                    <span class="material-symbols-outlined">speed</span>
+                    <span class="preset-label">Quick Test Presets:</span>
+                </div>
+                <div class="preset-chips" id="preset-chips-container">
+                    <button class="chip-preset" data-preset="rice">
+                        <span>🌾 Rice (Tropical Wet)</span>
+                    </button>
+                    <button class="chip-preset" data-preset="coffee">
+                        <span>☕ Highland Coffee</span>
+                    </button>
+                    <button class="chip-preset" data-preset="apple">
+                        <span>🍎 Temperate Apple</span>
+                    </button>
+                    <button class="chip-preset" data-preset="cotton">
+                        <span>☁️ Cotton Plains</span>
+                    </button>
+                    <button class="chip-preset" data-preset="watermelon">
+                        <span>🍉 Summer Melon</span>
+                    </button>
+                    <button class="chip-preset" data-preset="maize">
+                        <span>🌽 Golden Maize</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prediction Workspace: Form & Result Grid -->
+            <div class="prediction-grid">
+                
+                <!-- Left: Material Input Form -->
+                <div class="card-material form-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="material-symbols-outlined header-icon">tune</span>
+                            <div>
+                                <h2>Soil & Environmental Parameters</h2>
+                                <p class="card-subtitle">Adjust values or sliders to match your plot's test report</p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-text" id="btn-randomize" title="Generate random sample">
+                            <span class="material-symbols-outlined">casino</span>
+                            <span>Random Sample</span>
+                        </button>
+                    </div>
+
+                    <form id="crop-form" class="material-form">
+                        
+                        <!-- Section: Soil Chemistry (N, P, K, pH) -->
+                        <div class="form-section-title">
+                            <span class="material-symbols-outlined">science</span>
+                            <span>Soil Nutrients & pH</span>
+                        </div>
+
+                        <div class="fields-grid">
+                            <!-- Nitrogen -->
+                            <div class="input-field">
+                                <label for="input-N">
+                                    <span>Nitrogen (N)</span>
+                                    <span class="field-unit">0 - 200 mg/kg</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-N" name="N" min="0" max="200" step="1" value="90" required>
+                                    <span class="field-suffix">N</span>
+                                </div>
+                                <input type="range" class="slider-control" min="0" max="200" value="90" data-for="input-N">
+                            </div>
+
+                            <!-- Phosphorus -->
+                            <div class="input-field">
+                                <label for="input-P">
+                                    <span>Phosphorus (P)</span>
+                                    <span class="field-unit">0 - 200 mg/kg</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-P" name="P" min="0" max="200" step="1" value="42" required>
+                                    <span class="field-suffix">P</span>
+                                </div>
+                                <input type="range" class="slider-control" min="0" max="200" value="42" data-for="input-P">
+                            </div>
+
+                            <!-- Potassium -->
+                            <div class="input-field">
+                                <label for="input-K">
+                                    <span>Potassium (K)</span>
+                                    <span class="field-unit">0 - 200 mg/kg</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-K" name="K" min="0" max="200" step="1" value="43" required>
+                                    <span class="field-suffix">K</span>
+                                </div>
+                                <input type="range" class="slider-control" min="0" max="200" value="43" data-for="input-K">
+                            </div>
+
+                            <!-- Soil pH -->
+                            <div class="input-field">
+                                <label for="input-ph">
+                                    <span>Soil pH Level</span>
+                                    <span class="field-unit" id="ph-classification-text">6.5 (Neutral)</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-ph" name="ph" min="3" max="10" step="0.1" value="6.5" required>
+                                    <span class="field-suffix">pH</span>
+                                </div>
+                                <input type="range" class="slider-control" min="3" max="10" step="0.1" value="6.5" data-for="input-ph">
+                            </div>
+                        </div>
+
+                        <!-- Section: Climate & Weather -->
+                        <div class="form-section-title">
+                            <span class="material-symbols-outlined">thermostat</span>
+                            <span>Environmental & Weather Conditions</span>
+                        </div>
+
+                        <div class="fields-grid climate-grid">
+                            <!-- Temperature -->
+                            <div class="input-field">
+                                <label for="input-temp">
+                                    <span>Temperature</span>
+                                    <span class="field-unit">0 - 50 °C</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-temp" name="temperature" min="0" max="50" step="0.1" value="24.5" required>
+                                    <span class="field-suffix">°C</span>
+                                </div>
+                                <input type="range" class="slider-control" min="0" max="50" step="0.5" value="24.5" data-for="input-temp">
+                            </div>
+
+                            <!-- Humidity -->
+                            <div class="input-field">
+                                <label for="input-humidity">
+                                    <span>Relative Humidity</span>
+                                    <span class="field-unit">10 - 100 %</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-humidity" name="humidity" min="0" max="100" step="0.1" value="82.0" required>
+                                    <span class="field-suffix">%</span>
+                                </div>
+                                <input type="range" class="slider-control" min="10" max="100" step="1" value="82" data-for="input-humidity">
+                            </div>
+
+                            <!-- Rainfall -->
+                            <div class="input-field span-2">
+                                <label for="input-rainfall">
+                                    <span>Annual / Seasonal Rainfall</span>
+                                    <span class="field-unit">0 - 300 mm</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="input-rainfall" name="rainfall" min="0" max="300" step="1" value="240" required>
+                                    <span class="field-suffix">mm</span>
+                                </div>
+                                <input type="range" class="slider-control" min="0" max="300" step="5" value="240" data-for="input-rainfall">
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-action-group">
+                            <button type="submit" class="btn-material btn-primary btn-large" id="btn-predict">
+                                <span class="material-symbols-outlined btn-icon-main">psychology</span>
+                                <span class="btn-label">Recommend Optimal Crop</span>
+                                <div class="spinner hidden" id="predict-spinner"></div>
+                            </button>
+                            <button type="button" class="btn-material btn-outlined" id="reset-btn">
+                                <span class="material-symbols-outlined">restart_alt</span>
+                                <span>Reset Form</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Recommendation Output Card -->
+                <div class="card-material result-card" id="result-container">
+                    
+                    <!-- Placeholder State (Before first prediction) -->
+                    <div class="result-placeholder" id="placeholder-state">
+                        <div class="placeholder-icon-wrap">
+                            <span class="material-symbols-outlined">nature_people</span>
+                        </div>
+                        <h3>Ready for Crop Analysis</h3>
+                        <p>Fill out the soil parameters or click any preset chip above, then tap <strong>Recommend Optimal Crop</strong>.</p>
+                        <div class="placeholder-features">
+                            <div class="feature-item">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                <span>Random Forest ML Model</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                <span>Agronomic growing parameters</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                <span>Alternative crop comparison</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Result State (Shown after prediction) -->
+                    <div class="result-active hidden" id="active-state">
+                        
+                        <!-- Top Banner / Badge -->
+                        <div class="result-top-bar">
+                            <div class="result-match-badge">
+                                <span class="material-symbols-outlined">verified</span>
+                                <span>Top AI Match: <strong id="res-confidence">98.5%</strong> Confidence</span>
+                            </div>
+                            <span class="result-category-pill" id="res-category">Grains</span>
+                        </div>
+
+                        <!-- Hero Crop Presentation -->
+                        <div class="hero-crop-box">
+                            <div class="crop-image-container">
+                                <img src="" alt="Recommended Crop" id="res-image" class="crop-hero-image">
+                                <div class="crop-emoji-badge" id="res-emoji">🌾</div>
+                            </div>
+                            <div class="crop-header-details">
+                                <span class="recommendation-lead">Optimal Crop to Cultivate:</span>
+                                <h1 class="crop-main-name" id="res-name">Rice (Paddy)</h1>
+                                <p class="crop-tagline" id="res-tagline">The foundation of global food security feeding over half the world.</p>
+                            </div>
+                        </div>
+
+                        <!-- Alternative Crop Matches -->
+                        <div class="alternatives-box" id="alternatives-wrapper">
+                            <span class="alt-label">Top Alternatives:</span>
+                            <div class="alt-chips-list" id="res-alternatives">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Agronomic Key Metrics Grid -->
+                        <div class="agronomic-grid">
+                            <div class="metric-card">
+                                <span class="material-symbols-outlined metric-icon">calendar_month</span>
+                                <div class="metric-info">
+                                    <span class="metric-name">Ideal Season</span>
+                                    <span class="metric-value" id="res-season">Kharif (Monsoon)</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="material-symbols-outlined metric-icon">water_drop</span>
+                                <div class="metric-info">
+                                    <span class="metric-name">Water Requirement</span>
+                                    <span class="metric-value" id="res-water">Very High (100-200cm)</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="material-symbols-outlined metric-icon">timelapse</span>
+                                <div class="metric-info">
+                                    <span class="metric-name">Growth Duration</span>
+                                    <span class="metric-value" id="res-duration">120 - 150 days</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="material-symbols-outlined metric-icon">monetization_on</span>
+                                <div class="metric-info">
+                                    <span class="metric-name">Market Demand</span>
+                                    <span class="metric-value" id="res-market">High & Guaranteed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Soil Diagnostics Alert -->
+                        <div class="soil-diagnostics-card">
+                            <div class="diag-header">
+                                <span class="material-symbols-outlined">biotech</span>
+                                <h4>Soil Chemistry Diagnostic</h4>
+                            </div>
+                            <div class="diag-tags" id="res-diagnostics">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Agronomist Advice Box -->
+                        <div class="expert-tips-card">
+                            <span class="material-symbols-outlined">lightbulb</span>
+                            <div class="tips-content">
+                                <strong>Cultivation & Yield Tips:</strong>
+                                <p id="res-tips">Ensure standing water during early vegetative stages. Balance nitrogen with potash for strong grain filling.</p>
+                            </div>
+                        </div>
+
+                        <!-- Result Actions -->
+                        <div class="result-actions">
+                            <button class="btn-material btn-tonal" id="btn-save-log">
+                                <span class="material-symbols-outlined">bookmark_add</span>
+                                <span>Save to Farm Log</span>
+                            </button>
+                            <button class="btn-material btn-outlined" id="btn-print-report">
+                                <span class="material-symbols-outlined">print</span>
+                                <span>Print / Export</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: CROP ENCYCLOPEDIA ================= -->
+        <section class="tab-pane hidden" id="tab-encyclopedia">
+            <div class="encyclopedia-header">
+                <div>
+                    <h2>Crop Intelligence Encyclopedia</h2>
+                    <p>Explore growth profiles, required conditions, and economics for all 22 supported crops.</p>
+                </div>
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined">search</span>
+                        <input type="text" id="crop-search-input" placeholder="Search crops by name or type...">
+                    </div>
+                    <div class="category-filters" id="category-filter-buttons">
+                        <button class="cat-chip active" data-cat="all">All (22)</button>
+                        <button class="cat-chip" data-cat="Fruits">Fruits</button>
+                        <button class="cat-chip" data-cat="Grains">Grains</button>
+                        <button class="cat-chip" data-cat="Pulses">Pulses</button>
+                        <button class="cat-chip" data-cat="Cash Crops">Cash Crops</button>
+                        <button class="cat-chip" data-cat="Plantation">Plantation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encyclopedia Grid -->
+            <div class="crop-cards-grid" id="crop-cards-grid">
+                <!-- Dynamically rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: LIVE WEATHER ================= -->
+        <section class="tab-pane hidden" id="tab-weather">
+            <div class="weather-station-header">
+                <div>
+                    <h2>Live Weather & Agro-Meteorological Station</h2>
+                    <p>Fetch real-time climate parameters with precise reverse-geocoding, 7-day forecast, and spray index.</p>
+                </div>
+                <div class="weather-search-group">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined">location_city</span>
+                        <input type="text" id="weather-city-input" placeholder="Search any city or district (e.g. Chennai, Thanjavur, Fresno)..." value="Chennai">
+                    </div>
+                    <button class="btn-material btn-primary" id="btn-fetch-city-weather">
+                        <span class="material-symbols-outlined">search</span>
+                        <span>Search City</span>
+                    </button>
+                    <button class="btn-material btn-tonal" id="btn-geolocate-weather">
+                        <span class="material-symbols-outlined">my_location</span>
+                        <span>Detect My Live GPS</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GPS Explanation Alert Banner -->
+            <div class="gps-notice-box">
+                <span class="material-symbols-outlined">info</span>
+                <div class="gps-notice-text">
+                    <strong>Desktop GPS & Wi-Fi Location Note:</strong>
+                    <span>Your browser locates desktop PCs via your broadband ISP gateway / Wi-Fi hub (e.g. Chennai telecom routing). If your farm is in a specific village or nearby district, simply type the district name or click a quick-chip below!</span>
+                </div>
+            </div>
+
+            <!-- Quick Agricultural Region Chips -->
+            <div class="quick-regions-bar">
+                <span class="regions-label">Quick Farming Zones:</span>
+                <div class="regions-chips" id="quick-regions-chips">
+                    <button class="chip-region active" data-city="Chennai">📍 Chennai</button>
+                    <button class="chip-region" data-city="Thanjavur">🌾 Thanjavur (Cauvery Delta)</button>
+                    <button class="chip-region" data-city="Coimbatore">🏔️ Coimbatore</button>
+                    <button class="chip-region" data-city="Madurai">🌱 Madurai</button>
+                    <button class="chip-region" data-city="Guntur">🌶️ Guntur</button>
+                    <button class="chip-region" data-city="Ludhiana">🌾 Punjab (Ludhiana)</button>
+                    <button class="chip-region" data-city="Colombo">🥥 Colombo</button>
+                    <button class="chip-region" data-city="Fresno">🍇 Central Valley, CA</button>
+                </div>
+            </div>
+
+            <!-- Weather Dashboard Cards -->
+            <div class="weather-display-grid">
+                
+                <!-- Main Current Weather Card -->
+                <div class="card-material weather-main-card">
+                    <div class="weather-loc-bar">
+                        <div>
+                            <h3 id="w-city-name">Chennai, Tamil Nadu, India</h3>
+                            <span class="w-coords" id="w-coords">Lat: 13.13, Lon: 80.22</span>
+                        </div>
+                        <span class="w-status-chip" id="w-condition">Scattered Clouds</span>
+                    </div>
+
+                    <div class="w-hero-metric">
+                        <span class="w-temp" id="w-temperature">28.2°C</span>
+                        <div class="w-hero-details">
+                            <span class="w-detail-item">
+                                <span class="material-symbols-outlined">humidity_percentage</span>
+                                Humidity: <strong id="w-humidity">75%</strong>
+                            </span>
+                            <span class="w-detail-item">
+                                <span class="material-symbols-outlined">rainy</span>
+                                Recent Rain: <strong id="w-rainfall">0 mm/hr</strong>
+                            </span>
+                            <span class="w-detail-item">
+                                <span class="material-symbols-outlined">air</span>
+                                Wind Speed: <strong id="w-wind">12.4 km/h</strong>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="w-sync-banner">
+                        <div class="sync-banner-text">
+                            <strong>Sync to AI Model:</strong>
+                            <p>Automatically push current temperature, humidity, and rainfall into your Recommendation form.</p>
+                        </div>
+                        <button class="btn-material btn-primary" id="btn-apply-weather-to-model">
+                            <span class="material-symbols-outlined">send_to_mobile</span>
+                            <span>Apply to Predictor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Agricultural Climate Guide & Spray Advisory -->
+                <div class="card-material weather-insights-card">
+                    <div class="card-header">
+                        <span class="material-symbols-outlined header-icon">agriculture</span>
+                        <h3>Agro-Climate & Spray Advisory</h3>
+                    </div>
+                    <div class="climate-advice-list">
+                        <div class="advice-row">
+                            <span class="material-symbols-outlined row-icon text-success">pest_control</span>
+                            <div>
+                                <strong>Pesticide / Foliar Spray Window</strong>
+                                <p id="w-advice-spray">Favorable spray conditions. Wind speed is gentle (< 15 km/h) and no heavy rain expected.</p>
+                            </div>
+                        </div>
+                        <div class="advice-row">
+                            <span class="material-symbols-outlined row-icon text-info">thermostat</span>
+                            <div>
+                                <strong>Thermal Evapotranspiration</strong>
+                                <p id="w-advice-temp">Warm tropical conditions favor rapid crop transpiration and vegetative germination.</p>
+                            </div>
+                        </div>
+                        <div class="advice-row">
+                            <span class="material-symbols-outlined row-icon text-warning">water_drop</span>
+                            <div>
+                                <strong>Soil Moisture Retainability</strong>
+                                <p id="w-advice-humidity">Moderate to high humidity aids canopy foliage; irrigate lightly during late afternoon.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Day Agricultural Forecast Bar -->
+            <div class="card-material forecast-card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <span class="material-symbols-outlined header-icon">calendar_view_week</span>
+                        <div>
+                            <h3>7-Day Agricultural Weather Forecast</h3>
+                            <p class="card-subtitle">Planning sowing, fertilizer top-dressing, and harvesting windows</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="forecast-days-grid" id="forecast-days-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: FARM CRM & SUPPLIES ================= -->
+        <section class="tab-pane hidden" id="tab-crm">
+            <div class="crm-hero-banner">
+                <div class="crm-hero-text">
+                    <div class="hero-tag">
+                        <span class="material-symbols-outlined">storefront</span>
+                        <span>Farm ERP & Agri-Business Hub</span>
+                    </div>
+                    <h1>Smart Farm CRM, Supplies & AI Doctor</h1>
+                    <p>Calculate exact fertilizer dosages, estimate yield profits, diagnose crop diseases with AI, and order certified farm inputs.</p>
+                </div>
+            </div>
+
+            <!-- CRM Sub-Module Navigation -->
+            <div class="crm-subnav">
+                <button class="crm-tab-btn active" data-target="crm-calc">
+                    <span class="material-symbols-outlined">calculate</span>
+                    <span>Fertilizer Calculator</span>
+                </button>
+                <button class="crm-tab-btn" data-target="crm-roi">
+                    <span class="material-symbols-outlined">trending_up</span>
+                    <span>Profit & ROI Forecaster</span>
+                </button>
+                <button class="crm-tab-btn" data-target="crm-doctor">
+                    <span class="material-symbols-outlined">medical_services</span>
+                    <span>AI Crop Doctor</span>
+                </button>
+                <button class="crm-tab-btn" data-target="crm-schedule">
+                    <span class="material-symbols-outlined">event_note</span>
+                    <span>Cultivation Calendar</span>
+                </button>
+                <button class="crm-tab-btn" data-target="crm-supplies">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span>Supplies & Seeds</span>
+                </button>
+            </div>
+
+            <!-- MODULE 1: FERTILIZER CALCULATOR -->
+            <div class="crm-module-card active" id="crm-calc">
+                <div class="card-material">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="material-symbols-outlined header-icon">science</span>
+                            <div>
+                                <h3>Fertilizer Dosage & NPK Requirement Calculator</h3>
+                                <p class="card-subtitle">Get the exact number of Urea, DAP, and MOP (Potash) bags needed for your acreage</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-grid">
+                        <div class="calc-inputs-pane">
+                            <div class="input-field">
+                                <label for="fert-crop-select">Select Crop</label>
+                                <select id="fert-crop-select" class="material-select">
+                                    <option value="rice">🌾 Rice (Paddy)</option>
+                                    <option value="maize">🌽 Maize (Corn)</option>
+                                    <option value="cotton">☁️ Cotton</option>
+                                    <option value="coffee">☕ Coffee</option>
+                                    <option value="banana">🍌 Banana</option>
+                                    <option value="apple">🍎 Apple</option>
+                                    <option value="watermelon">🍉 Watermelon</option>
+                                    <option value="chickpea">🧆 Chickpea</option>
+                                    <option value="blackgram">🥣 Blackgram</option>
+                                    <option value="coconut">🥥 Coconut</option>
+                                </select>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="fert-area-input">
+                                    <span>Farm Land Area</span>
+                                    <span class="field-unit">Acres</span>
+                                </label>
+                                <div class="field-control">
+                                    <input type="number" id="fert-area-input" value="2" min="0.25" max="500" step="0.25">
+                                    <span class="field-suffix">Acres</span>
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="fert-soil-fertility">Current Soil N-P-K Reserve</label>
+                                <select id="fert-soil-fertility" class="material-select">
+                                    <option value="medium">Medium (Standard Recommended Dosage)</option>
+                                    <option value="low">Low Fertility (+25% Nutrient Boost)</option>
+                                    <option value="high">High Fertility (-20% Synthetic Savings)</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-material btn-primary btn-block" id="btn-calculate-fert">
+                                <span class="material-symbols-outlined">calculate</span>
+                                <span>Calculate Fertilizer Bags</span>
+                            </button>
+                        </div>
+
+                        <!-- Fertilizer Results Card -->
+                        <div class="calc-results-pane">
+                            <h4>Recommended Commercial Bags:</h4>
+                            <div class="bags-display-grid">
+                                <div class="bag-card bag-urea">
+                                    <span class="bag-icon">🌾</span>
+                                    <div class="bag-meta">
+                                        <span class="bag-name">Urea (46% N)</span>
+                                        <span class="bag-qty" id="res-bags-urea">3.8 Bags</span>
+                                        <span class="bag-kg" id="res-kg-urea">(190 kg)</span>
+                                    </div>
+                                </div>
+
+                                <div class="bag-card bag-dap">
+                                    <span class="bag-icon">🧪</span>
+                                    <div class="bag-meta">
+                                        <span class="bag-name">DAP (18:46:0)</span>
+                                        <span class="bag-qty" id="res-bags-dap">2.2 Bags</span>
+                                        <span class="bag-kg" id="res-kg-dap">(110 kg)</span>
+                                    </div>
+                                </div>
+
+                                <div class="bag-card bag-mop">
+                                    <span class="bag-icon">💎</span>
+                                    <div class="bag-meta">
+                                        <span class="bag-name">MOP Potash (60% K)</span>
+                                        <span class="bag-qty" id="res-bags-mop">1.7 Bags</span>
+                                        <span class="bag-kg" id="res-kg-mop">(85 kg)</span>
+                                    </div>
+                                </div>
+
+                                <div class="bag-card bag-compost">
+                                    <span class="bag-icon">🍂</span>
+                                    <div class="bag-meta">
+                                        <span class="bag-name">Organic Compost / FYM</span>
+                                        <span class="bag-qty" id="res-tons-compost">4.0 Tons</span>
+                                        <span class="bag-kg">Basal Application</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fertilizer-schedule-box">
+                                <strong>Application Splits:</strong>
+                                <ul>
+                                    <li><strong>Basal at Sowing:</strong> 100% DAP + 50% MOP + 25% Urea + All Compost.</li>
+                                    <li><strong>1st Top Dressing (30 Days):</strong> 50% Urea at active tillering.</li>
+                                    <li><strong>2nd Top Dressing (Flowering):</strong> 25% Urea + 50% MOP at panicle initiation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 2: PROFIT & ROI FORECASTER -->
+            <div class="crm-module-card hidden" id="crm-roi">
+                <div class="card-material">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="material-symbols-outlined header-icon">monetization_on</span>
+                            <div>
+                                <h3>Crop Cost, Yield & Net Profit Forecaster</h3>
+                                <p class="card-subtitle">Project total harvest revenue, production expenses, and Net Return on Investment (ROI)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="roi-grid">
+                        <div class="roi-inputs">
+                            <div class="input-field">
+                                <label for="roi-crop-select">Crop Variety</label>
+                                <select id="roi-crop-select" class="material-select">
+                                    <option value="rice">🌾 Rice (Paddy)</option>
+                                    <option value="maize">🌽 Maize (Corn)</option>
+                                    <option value="cotton">☁️ Cotton</option>
+                                    <option value="watermelon">🍉 Watermelon</option>
+                                    <option value="banana">🍌 Banana</option>
+                                    <option value="coffee">☕ Coffee</option>
+                                    <option value="apple">🍎 Apple</option>
+                                </select>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="roi-acres-input">Plot Size (Acres)</label>
+                                <input type="number" id="roi-acres-input" value="3" min="1" max="100">
+                            </div>
+
+                            <div class="input-field">
+                                <label for="roi-price-input">Expected Market Price per Quintal (₹ / Currency)</label>
+                                <input type="number" id="roi-price-input" value="2300" min="500" step="50">
+                            </div>
+
+                            <button class="btn-material btn-primary btn-block" id="btn-calculate-roi">
+                                <span class="material-symbols-outlined">trending_up</span>
+                                <span>Calculate Projected Profit</span>
+                            </button>
+                        </div>
+
+                        <div class="roi-summary-pane">
+                            <div class="roi-cards-row">
+                                <div class="roi-stat-box">
+                                    <span class="stat-label">Estimated Yield</span>
+                                    <span class="stat-number" id="res-roi-yield">75 Quintals</span>
+                                    <span class="stat-sub">~25 Quintals/Acre</span>
+                                </div>
+                                <div class="roi-stat-box">
+                                    <span class="stat-label">Gross Revenue</span>
+                                    <span class="stat-number text-success" id="res-roi-gross">₹ 1,72,500</span>
+                                    <span class="stat-sub">From Mandi / Market</span>
+                                </div>
+                                <div class="roi-stat-box">
+                                    <span class="stat-label">Estimated Input Cost</span>
+                                    <span class="stat-number text-danger" id="res-roi-costs">₹ 66,000</span>
+                                    <span class="stat-sub">Seeds, Fert, Labor, Water</span>
+                                </div>
+                                <div class="roi-stat-box highlight">
+                                    <span class="stat-label">Estimated Net Profit</span>
+                                    <span class="stat-number text-success" id="res-roi-net">₹ 1,06,500</span>
+                                    <span class="stat-sub" id="res-roi-pct">ROI: +161.4%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 3: AI CROP DOCTOR -->
+            <div class="crm-module-card hidden" id="crm-doctor">
+                <div class="card-material">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="material-symbols-outlined header-icon">health_and_safety</span>
+                            <div>
+                                <h3>AI Plant Pathology & Pest Diagnostic Doctor</h3>
+                                <p class="card-subtitle">Select observed crop symptoms to receive immediate bio-organic & chemical prescription</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doctor-grid">
+                        <div class="doctor-form">
+                            <div class="input-field">
+                                <label for="doc-crop-select">Select Infested Crop</label>
+                                <select id="doc-crop-select" class="material-select">
+                                    <option value="rice">🌾 Rice</option>
+                                    <option value="cotton">☁️ Cotton</option>
+                                    <option value="maize">🌽 Maize</option>
+                                    <option value="banana">🍌 Banana</option>
+                                    <option value="apple">🍎 Apple</option>
+                                    <option value="grapes">🍇 Grapes</option>
+                                    <option value="watermelon">🍉 Watermelon</option>
+                                </select>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="doc-symptom-select">Observed Field Symptom</label>
+                                <select id="doc-symptom-select" class="material-select">
+                                    <option value="stem_borer">Holes in stem, drying central shoots ("Dead Hearts")</option>
+                                    <option value="leaf_blast">Spindle-shaped brown spots with ash center on leaves</option>
+                                    <option value="yellowing">Yellowing foliage, stunted tillers & chlorosis</option>
+                                    <option value="bollworm">Bored holes in fruit/bolls, dropped flowers & frass</option>
+                                    <option value="powdery_mildew">White talcum-like powdery spots covering leaf surface</option>
+                                    <option value="wilting">Sudden wilting, vascular browning & root blackening</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-material btn-primary btn-block" id="btn-diagnose-pest">
+                                <span class="material-symbols-outlined">search_check</span>
+                                <span>Diagnose & Prescribe Cure</span>
+                            </button>
+                        </div>
+
+                        <div class="doctor-diagnosis-card" id="doc-diagnosis-result">
+                            <div class="diag-header-bar">
+                                <div>
+                                    <span class="diag-badge-red" id="diag-severity">High Severity Alert</span>
+                                    <h2 id="diag-name">Yellow Stem Borer (Scirpophaga incertulas)</h2>
+                                </div>
+                                <span class="material-symbols-outlined diag-big-icon">pest_control</span>
+                            </div>
+
+                            <div class="prescription-box">
+                                <div class="presc-item">
+                                    <strong>🌿 Organic / Biological Control:</strong>
+                                    <p id="diag-organic">Install pheromone traps @ 5/acre. Release egg parasitoids Trichogramma japonicum @ 40,000/acre at weekly intervals.</p>
+                                </div>
+                                <div class="presc-item">
+                                    <strong>🧪 Recommended Chemical Treatment:</strong>
+                                    <p id="diag-chemical">Apply Chlorantraniliprole 18.5% SC @ 60 ml/acre in 200 liters of water OR Cartap Hydrochloride 4G @ 10 kg/acre.</p>
+                                </div>
+                                <div class="presc-item">
+                                    <strong>🛡️ Prevention Protocol:</strong>
+                                    <p id="diag-prevention">Avoid excessive nitrogen fertilization. Clip seedling tips prior to transplanting to eliminate egg masses.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 4: CULTIVATION SCHEDULE -->
+            <div class="crm-module-card hidden" id="crm-schedule">
+                <div class="card-material">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="material-symbols-outlined header-icon">calendar_month</span>
+                            <div>
+                                <h3>Crop Cultivation Timeline & Sowing Calendar</h3>
+                                <p class="card-subtitle">Week-by-week management plan from seed germination to harvest</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-container" id="timeline-container">
+                        <div class="timeline-step">
+                            <div class="step-marker">W 1-2</div>
+                            <div class="step-content">
+                                <h4>Land Preparation & Basal Nutrition</h4>
+                                <p>Deep summer plowing (2-3 passes). Apply 4 tons well-decomposed FYM/compost. Broadcast full DAP and half Potash before final leveling.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-marker">W 3-4</div>
+                            <div class="step-content">
+                                <h4>Sowing / Nursery Transplanting</h4>
+                                <p>Treat seeds with Trichoderma viride (4g/kg seed). Maintain 2-3 cm shallow water level in paddy fields or ensure moist furrow beds.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-marker">W 5-7</div>
+                            <div class="step-content">
+                                <h4>Active Vegetative Growth & 1st Top Dressing</h4>
+                                <p>Manual weeding or pre-emergence herbicide. Apply 1st top dressing of Urea (35-40 kg/acre). Inspect leaf undersides for sucking pests.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-marker">W 8-10</div>
+                            <div class="step-content">
+                                <h4>Flowering & Panicle Initiation</h4>
+                                <p>Crucial moisture sensitive stage. Apply 2nd top dressing (Urea + remaining MOP). Spray Micronutrient mix for uniform bloom.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-marker">W 11-14</div>
+                            <div class="step-content">
+                                <h4>Grain Filling & Ripening</h4>
+                                <p>Drain standing water 10-12 days before harvest. Bird scaring and protection from late fungal attacks.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-marker">W 15+</div>
+                            <div class="step-content">
+                                <h4>Harvest & Post-Harvest Threshing</h4>
+                                <p>Harvest when 85% grains turn golden yellow. Sun-dry grains to 12-14% moisture content before bagging.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 5: CERTIFIED SUPPLIES STORE -->
+            <div class="crm-module-card hidden" id="crm-supplies">
+                <div class="card-material">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="material-symbols-outlined header-icon">inventory</span>
+                            <div>
+                                <h3>Certified Agri-Supplies & Farm Store Directory</h3>
+                                <p class="card-subtitle">Connect with verified government certified seed lots, bio-fertilizers, and drip equipment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="supplies-grid">
+                        <div class="supply-item-card">
+                            <img src="https://images.unsplash.com/photo-1536657464919-892534f60d6e?auto=format&fit=crop&w=400&q=80" alt="Certified Seed" class="supply-img">
+                            <div class="supply-body">
+                                <span class="supply-badge">Govt Certified</span>
+                                <h4>High-Yield Hybrid Paddy Seed (CR-1009)</h4>
+                                <p>Germination > 92%. Blast & BLB resistant strain suitable for wet season.</p>
+                                <div class="supply-price-row">
+                                    <span class="price">₹ 950 / 10 kg Bag</span>
+                                    <button class="btn-material btn-tonal btn-order-supply" data-item="Paddy Seed">Order Lot</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="supply-item-card">
+                            <img src="https://images.unsplash.com/photo-1585994192701-f1a505c8574a?auto=format&fit=crop&w=400&q=80" alt="Biofertilizer" class="supply-img">
+                            <div class="supply-body">
+                                <span class="supply-badge">100% Organic</span>
+                                <h4>Azospirillum & PSB Bio-Fertilizer</h4>
+                                <p>Fixes 30-40 kg atmospheric N naturally and solubilizes soil phosphates.</p>
+                                <div class="supply-price-row">
+                                    <span class="price">₹ 420 / 5 kg Pack</span>
+                                    <button class="btn-material btn-tonal btn-order-supply" data-item="Bio-Fertilizer">Order Pack</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="supply-item-card">
+                            <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80" alt="Irrigation" class="supply-img">
+                            <div class="supply-body">
+                                <span class="supply-badge">Subsidy Eligible</span>
+                                <h4>Precision Drip Irrigation Field Kit (1 Acre)</h4>
+                                <p>Pressure-compensating drippers, screen filter, lateral pipes, and venturi injector.</p>
+                                <div class="supply-price-row">
+                                    <span class="price">₹ 24,500 / Acre Kit</span>
+                                    <button class="btn-material btn-tonal btn-order-supply" data-item="Drip Kit">Inquire Subsidy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: FARM LOG / HISTORY ================= -->
+        <section class="tab-pane hidden" id="tab-history">
+            <div class="history-header">
+                <div>
+                    <h2>Farm Decision History & Logs</h2>
+                    <p>Track all soil tests, weather simulations, and crop recommendations over time.</p>
+                </div>
+                <div class="history-actions">
+                    <button class="btn-material btn-outlined" id="btn-export-csv">
+                        <span class="material-symbols-outlined">download</span>
+                        <span>Export CSV</span>
+                    </button>
+                    <button class="btn-material btn-tonal text-danger" id="btn-clear-history">
+                        <span class="material-symbols-outlined">delete_sweep</span>
+                        <span>Clear History</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Table Card -->
+            <div class="card-material history-card">
+                <div class="table-responsive">
+                    <table class="material-table" id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Recommended Crop</th>
+                                <th>Confidence</th>
+                                <th>Soil N-P-K</th>
+                                <th>Soil pH</th>
+                                <th>Temp / Humidity</th>
+                                <th>Rainfall</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="history-empty hidden" id="history-empty-state">
+                    <span class="material-symbols-outlined">folder_open</span>
+                    <p>No recommendations saved yet. Run your first prediction to see records here!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MATERIAL AUTH MODAL (LOGIN / REGISTER) ================= -->
+    <div class="modal-backdrop hidden" id="auth-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="brand-section">
+                    <div class="brand-logo">
+                        <span class="material-symbols-outlined logo-icon">psychiatry</span>
+                    </div>
+                    <span class="brand-title">AgriSense AI</span>
+                </div>
+                <button class="btn-icon" id="close-auth-btn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Auth Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="form-signin">Sign In</button>
+                <button class="auth-tab" data-target="form-signup">Register Account</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="form-signin" class="auth-form-content">
+                <p class="auth-helper">Sign in to save multiple farm plots, weather alerts, and yield forecasts.</p>
+                
+                <div class="field-material">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <span class="material-symbols-outlined">mail</span>
+                        <input type="email" id="signin-email" placeholder="farmer@agriculture.org" value="rajesh@agrisense.io" required>
+                    </div>
+                </div>
+
+                <div class="field-material">
+                    <label>Password</label>
+                    <div class="input-with-icon">
+                        <span class="material-symbols-outlined">lock</span>
+                        <input type="password" id="signin-password" placeholder="••••••••" value="password123" required>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span>Remember my farm station</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-material btn-primary btn-block">
+                    <span>Sign In to Dashboard</span>
+                </button>
+
+                <div class="divider">
+                    <span>or quick demo access</span>
+                </div>
+
+                <!-- 1-Click Demo Logins -->
+                <div class="demo-logins">
+                    <button type="button" class="btn-material btn-tonal btn-demo" data-demo="rajesh">
+                        <span class="material-symbols-outlined">agriculture</span>
+                        <span>Sign in as Farmer Rajesh</span>
+                    </button>
+                    <button type="button" class="btn-material btn-tonal btn-demo" data-demo="agronomist">
+                        <span class="material-symbols-outlined">science</span>
+                        <span>Sign in as Senior Agronomist</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="form-signup" class="auth-form-content hidden">
+                <p class="auth-helper">Create a new agricultural account for smart plot management.</p>
+                
+                <div class="field-material">
+                    <label>Full Name</label>
+                    <div class="input-with-icon">
+                        <span class="material-symbols-outlined">person</span>
+                        <input type="text" id="signup-name" placeholder="e.g. Rajesh Kumar" required>
+                    </div>
+                </div>
+
+                <div class="field-material">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <span class="material-symbols-outlined">mail</span>
+                        <input type="email" id="signup-email" placeholder="name@farm.com" required>
+                    </div>
+                </div>
+
+                <div class="field-material">
+                    <label>Farm Location / District</label>
+                    <div class="input-with-icon">
+                        <span class="material-symbols-outlined">pin_drop</span>
+                        <input type="text" id="signup-location" placeholder="e.g. Central Valley / Colombo" required>
+                    </div>
+                </div>
+
+                <div class="field-material">
+                    <label>Create Password</label>
+                    <div class="input-with-icon">
+                        <span class="material-symbols-outlined">lock</span>
+                        <input type="password" id="signup-password" placeholder="Minimum 6 characters" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-material btn-primary btn-block">
+                    <span>Create Free Farm Account</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING CHAT BUBBLE WIDGET ================= -->
+    <!-- 1. Floating Chat Trigger Button -->
+    <button type="button" class="floating-chat-trigger" id="chat-trigger-btn" title="Open AgriSmart AI Advisor">
+        <span class="material-symbols-outlined chat-icon-open">forum</span>
+        <span class="material-symbols-outlined chat-icon-close hidden">close</span>
+        <span class="chat-trigger-label">Ask AgriSmart AI</span>
+        <span class="chat-live-dot"></span>
+    </button>
+
+    <!-- 2. Floating Chat Window Popup -->
+    <div class="chat-bubble-window hidden" id="chat-bubble-window">
+        <!-- Chat Header -->
+        <div class="chat-window-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar-wrap">
+                    <span class="material-symbols-outlined">psychiatry</span>
+                </div>
+                <div>
+                    <h3 class="chat-title">AgriSmart AI</h3>
+                    <span class="chat-status">
+                        <span class="status-indicator"></span>
+                        Precision Farming Advisor
+                    </span>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button type="button" class="btn-chat-action" id="btn-clear-chat" title="Clear chat history">
+                    <span class="material-symbols-outlined">delete_sweep</span>
+                </button>
+                <button type="button" class="btn-chat-action" id="btn-minimize-chat" title="Minimize chat">
+                    <span class="material-symbols-outlined">expand_more</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Conversation Area -->
+        <div class="chat-window-body" id="chatbox">
+            <!-- Messages populated dynamically -->
+        </div>
+
+        <!-- Chat Input Footer -->
+        <div class="chat-window-footer">
+            <input
+                type="text"
+                class="chat-text-input"
+                id="messageInput"
+                placeholder="Ask about crops, soil, pests, weather..."
+                autocomplete="off"
+            />
+            <button type="button" class="chat-send-button" id="sendButton" title="Send Message">
+                <span class="material-symbols-outlined">send</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Legacy fallback element to prevent cached script errors -->
+    <div id="result" class="hidden" style="display:none;"></div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript Application -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=20261101_6"></script>
+</body>
+</html>
